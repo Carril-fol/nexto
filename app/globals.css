@@ -1,26 +1,19 @@
 @import "tailwindcss";
+@import "@heroui/styles"; 
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+    --color-nx-bg: #fafafa;
+    --color-nx-surface: #ffffff;
+    --color-nx-text: #111111;
+    --color-nx-muted: #6b6b6b;
+    --color-nx-line: #e6e6e6;
+    --color-nx-applied: #2563eb;
+    --color-nx-interview: #d97706;
+    --color-nx-offer: #16a34a;
+    --color-nx-rejected: #dc2626;
+    --color-nx-withdrawn: #737373;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+.section-wrapper {
+    @apply flex min-h-screen w-full flex-col items-center justify-center gap-5 px-4 py-24
 }
