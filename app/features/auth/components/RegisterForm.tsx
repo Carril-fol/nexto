@@ -45,7 +45,7 @@ export default function RegisterForm() {
                 size="lg"
                 fullWidth
                 isPending={isPending}
-                className="mt-1 bg-black rounded-md text-white hover:bg-white hover:text-black border border-black hover:border-black transition duration-150 ease-out"
+                className="mt-1 bg-violet-700 rounded-md text-white hover:bg-violet-800 transition duration-150 ease-out"
             >
                 {isPending ? "Creando cuenta…" : "Crear cuenta"}
             </Button>

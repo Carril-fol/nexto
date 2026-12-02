@@ -1,6 +1,5 @@
 "use client";
 
-import { Card } from "@heroui/react";
 import { motion, type Variants } from "motion/react";
 
 
@@ -16,11 +15,10 @@ const container: Variants = {
 };
 
 const item: Variants = {
-    hidden: { opacity: 0, y: 24, filter: "blur(6px)" },
+    hidden: { opacity: 0, y: 24 },
     show: {
         opacity: 1,
         y: 0,
-        filter: "blur(0px)",
         transition: {
             duration: 0.6,
             ease: [0.22, 1, 0.36, 1],
@@ -60,9 +58,9 @@ export default function FunctionsSection() {
                 initial="hidden"
                 whileInView="show"
                 viewport={{ once: true, amount: 0.3 }}
-                className="flex w-full max-w-5xl flex-col items-center justify-center gap-14"
+                className="flex w-full max-w-5xl flex-col gap-14"
             >
-                <div className="flex max-w-xl flex-col gap-5 text-center">
+                <div className="flex max-w-xl flex-col gap-5">
                     <motion.h2
                         variants={item}
                         className="text-4xl font-bold sm:text-5xl"
@@ -72,44 +70,29 @@ export default function FunctionsSection() {
 
                     <motion.p
                         variants={item}
-                        className="text-lg font-semibold text-gray-500 sm:text-xl"
+                        className="text-lg text-gray-600 sm:text-xl"
                     >
                         Tres pasos para dejar de perder el hilo de tus
                         búsquedas laborales.
                     </motion.p>
                 </div>
 
-                <div className="grid w-full grid-cols-1 gap-6 md:grid-cols-3">
+                <ol className="grid w-full grid-cols-1 gap-10 md:grid-cols-3 md:gap-8">
                     {steps.map((step) => (
-                        <motion.div
+                        <motion.li
                             key={step.number}
                             variants={item}
-                            whileHover={{ y: -6 }}
-                            transition={{ type: "spring", stiffness: 300, damping: 20 }}
-                            className="h-full"
+                            className="flex flex-col gap-3 border-t-2 border-violet-700 pt-5"
                         >
-                            <Card className="h-full rounded-xl p-2 shadow-sm transition-shadow duration-200 hover:shadow-lg">
-                                <Card.Header className="flex flex-col items-start gap-3">
-                                    <span className="flex h-10 w-10 items-center justify-center rounded-md bg-black text-sm font-bold text-white">
-                                        {step.number}
-                                    </span>
-                                    <div className="flex flex-col gap-1">
-                                        <Card.Title className="text-xl font-bold">
-                                            {step.title}
-                                        </Card.Title>
-                                        <Card.Description className="font-semibold text-gray-400">
-                                            {step.description}
-                                        </Card.Description>
-                                    </div>
-                                </Card.Header>
-
-                                <Card.Content className="text-gray-600">
-                                    {step.content}
-                                </Card.Content>
-                            </Card>
-                        </motion.div>
+                            <span className="font-heading text-4xl font-bold text-violet-700">
+                                {step.number}
+                            </span>
+                            <h3 className="text-xl font-bold">{step.title}</h3>
+                            <p className="font-medium text-gray-700">{step.description}</p>
+                            <p className="text-gray-600">{step.content}</p>
+                        </motion.li>
                     ))}
-                </div>
+                </ol>
             </motion.div>
         </section>
     );

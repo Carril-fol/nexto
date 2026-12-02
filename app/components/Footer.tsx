@@ -1,4 +1,7 @@
 import Link from "next/link";
+import { cacheLife } from "next/cache";
+
+import Logo from "@/app/components/Logo";
 
 const REPOSITORY_URL = "https://github.com/Carril-fol/nexto";
 
@@ -19,8 +22,8 @@ const columns: { title: string; links: FooterLink[] }[] = [
     {
         title: "Cuenta",
         links: [
-            { label: "Crear cuenta", href: "/register" },
-            { label: "Iniciar sesión", href: "/login" },
+            { label: "Crear cuenta", href: "/auth/register" },
+            { label: "Iniciar sesión", href: "/auth/login" },
         ],
     },
     {
@@ -32,7 +35,7 @@ const columns: { title: string; links: FooterLink[] }[] = [
     },
 ];
 
-const linkClass: String = "rounded-sm text-sm text-gray-500 transition-colors hover:text-black focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black";
+const linkClass ="rounded-sm text-sm text-gray-500 transition-colors hover:text-black focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black";
 
 function FooterAnchor({ link }: { link: FooterLink }) {
     if (link.external) {
@@ -65,7 +68,10 @@ function FooterAnchor({ link }: { link: FooterLink }) {
     );
 }
 
-export default function Footer() {
+export default async function Footer() {
+    "use cache";
+    cacheLife("days");
+
     const year = new Date().getFullYear();
 
     return (
@@ -75,9 +81,9 @@ export default function Footer() {
                     <div className="col-span-2 min-w-0 md:col-span-1">
                         <Link
                             href="/"
-                            className="inline-flex items-center gap-2 rounded-sm text-base font-bold tracking-tight text-black focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black"
+                            className="inline-flex rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black"
                         >
-                            nexto.
+                            <Logo />
                         </Link>
                         <p className="mt-3 max-w-[32ch] text-sm leading-relaxed text-gray-500">
                             Registrá cada postulación y seguí su estado hasta la

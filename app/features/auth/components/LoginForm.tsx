@@ -19,7 +19,7 @@ export default function LoginForm() {
 
       <FormTextField control={control} name="password" label="Contraseña" type="password" autoComplete="password" />
 
-      <Button type="submit" variant="primary" size="lg" fullWidth isPending={isSubmitting} className="rounded-md bg-black p-6 transition-colors duration-200 ease-in-out hover:bg-gray-900">
+      <Button type="submit" variant="primary" size="lg" fullWidth isPending={isSubmitting} className="rounded-md bg-violet-700 p-6 transition-colors duration-200 ease-in-out hover:bg-violet-800">
         {isPending ? "Iniciando sesión…" : "Iniciar sesión"}
       </Button>
     </Form>

@@ -1,7 +1,6 @@
 "use client";
 
 import { Accordion } from "@heroui/react";
-import { CircleQuestionMark } from "lucide-react";
 import { motion, type Variants } from "motion/react";
 
 const REPOSITORY_URL = "https://github.com/Carril-fol/nexto-api";
@@ -18,11 +17,10 @@ const container: Variants = {
 };
 
 const item: Variants = {
-    hidden: { opacity: 0, y: 24, filter: "blur(6px)" },
+    hidden: { opacity: 0, y: 24 },
     show: {
         opacity: 1,
         y: 0,
-        filter: "blur(0px)",
         transition: {
             duration: 0.6,
             ease: [0.22, 1, 0.36, 1],
@@ -62,16 +60,9 @@ export default function QuestionsSection() {
                 initial="hidden"
                 whileInView="show"
                 viewport={{ once: true, amount: 0.3 }}
-                className="mx-auto flex w-full max-w-2xl flex-col items-center gap-12"
+                className="mx-auto grid w-full max-w-5xl grid-cols-1 gap-12 lg:grid-cols-[2fr_3fr]"
             >
-                <div className="flex flex-col items-center gap-5 text-center">
-                    <motion.span
-                        variants={item}
-                        className="flex size-12 items-center justify-center rounded-md bg-black text-white"
-                    >
-                        <CircleQuestionMark className="size-6" aria-hidden />
-                    </motion.span>
-
+                <div className="flex flex-col gap-5">
                     <motion.h2
                         variants={item}
                         className="text-4xl font-bold sm:text-5xl"
@@ -81,9 +72,21 @@ export default function QuestionsSection() {
 
                     <motion.p
                         variants={item}
-                        className="text-lg font-semibold text-gray-400 sm:text-xl"
+                        className="text-lg text-gray-600 sm:text-xl"
                     >
                         Lo que suelen preguntar antes de empezar.
+                    </motion.p>
+
+                    <motion.p variants={item} className="text-sm text-gray-500">
+                        ¿Te quedó otra duda?{" "}
+                        <a
+                            href={`${REPOSITORY_URL}/issues`}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="font-semibold text-violet-700 underline underline-offset-4 hover:text-violet-800"
+                        >
+                            Abrí un issue en GitHub
+                        </a>
                     </motion.p>
                 </div>
 
@@ -106,18 +109,6 @@ export default function QuestionsSection() {
                         ))}
                     </Accordion>
                 </motion.div>
-
-                <motion.p variants={item} className="text-sm text-gray-500">
-                    ¿Te quedó otra duda?{" "}
-                    <a
-                        href={`${REPOSITORY_URL}/issues`}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="font-semibold text-black underline underline-offset-4 hover:text-gray-700"
-                    >
-                        Abrí un issue en GitHub
-                    </a>
-                </motion.p>
             </motion.div>
         </section>
     );

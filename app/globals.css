@@ -7,13 +7,19 @@
     --color-nx-text: #111111;
     --color-nx-muted: #6b6b6b;
     --color-nx-line: #e6e6e6;
-    --color-nx-applied: #2563eb;
-    --color-nx-interview: #d97706;
-    --color-nx-offer: #16a34a;
-    --color-nx-rejected: #dc2626;
-    --color-nx-withdrawn: #737373;
+}
+
+@theme inline {
+    --font-sans: var(--font-geist-sans);
+    --font-heading: var(--font-bricolage);
+}
+
+@layer base {
+    h1, h2 {
+        font-family: var(--font-heading);
+    }
 }
 
 .section-wrapper {
-    @apply flex min-h-screen w-full flex-col items-center justify-center gap-5 px-4 py-24
+    @apply flex w-full flex-col items-center justify-center gap-5 px-4 py-24;
 }

@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import { Button } from '@heroui/react';
+import Logo from '@/app/components/Logo';
 
 type NavItem = {
     label: string,
@@ -35,8 +36,8 @@ export default function NavbarUnlogged() {
 
                     {/* Sección del Logo */}
                     <div className="flex-shrink-0 flex items-center">
-                        <Link href="/" className="flex items-center text-xl font-bold tracking-wider text-black">
-                            nexto.
+                        <Link href="/" className="flex items-center">
+                            <Logo />
                         </Link>
                     </div>
 
@@ -48,12 +49,12 @@ export default function NavbarUnlogged() {
                     {/* Botón de Acción Principal (Escritorio) */}
                     <div className="hidden md:flex items-center gap-4">
                         <Link href="/auth/login">
-                            <Button className="w-full bg-transparent border border-black hover:bg-black text-black hover:text-white px-4 py-2 rounded-lg font-small cursor-pointer transition-all">
+                            <Button className="w-full bg-transparent border border-violet-800 hover:bg-violet-800 text-violet-800 hover:text-white px-4 py-2 rounded-md cursor-pointer transition-colors">
                                 Iniciar Sesión
                             </Button>
                         </Link>
                         <Link href="/auth/register">
-                            <Button className="bg-black hover:bg-black text-white px-4 py-2 rounded-lg font-small transition-all cursor-pointer transition-all hover:bg-gray-800">
+                            <Button className="bg-violet-700 text-white px-4 py-2 rounded-md cursor-pointer transition-colors hover:bg-violet-800">
                                 Registrarse
                             </Button>
                         </Link>
@@ -66,7 +67,7 @@ export default function NavbarUnlogged() {
                         <button
                             onClick={() => setIsOpen(!isOpen)}
                             type="button"
-                            className="inline-flex items-center justify-center p-2 rounded-md text-gray-400 hover:text-white hover:bg-slate-800 focus:outline-none"
+                            className="inline-flex items-center justify-center p-2 rounded-md text-gray-600 hover:text-black hover:bg-gray-100"
                             aria-controls="mobile-menu"
                             aria-expanded={isOpen}
                         >
@@ -87,18 +88,18 @@ export default function NavbarUnlogged() {
             </div>
 
             {/* Menú Desplegable Móvil */}
-            <div className={`${isOpen ? 'block' : 'hidden'} md:hidden bg-slate-800 transition-all duration-300`} id="mobile-menu">
+            <div className={`${isOpen ? 'block' : 'hidden'} md:hidden bg-white border-t border-gray-100`} id="mobile-menu">
                 <div className="px-2 pt-2 pb-3 space-y-1 sm:px-3 text-center">
-                    {renderNavItem(navItems, "block px-3 py-2 rounded-md text-base font-medium hover:bg-slate-700 hover:text-black")}
+                    {renderNavItem(navItems, "block px-3 py-2 rounded-md text-base font-medium text-black hover:bg-gray-100")}
 
-                    <div className="pt-4 pb-2">
+                    <div className="flex flex-col gap-2 px-3 pt-4 pb-2">
                         <Link href="/auth/login">
-                            <Button className="w-full bg-transparent border border-black hover:bg-black text-black hover:text-white px-4 py-2 rounded-lg font-small cursor-pointer transition-all">
+                            <Button className="w-full bg-transparent border border-violet-800 hover:bg-violet-800 text-violet-800 hover:text-white px-4 py-2 rounded-md cursor-pointer transition-colors">
                                 Iniciar Sesión
                             </Button>
                         </Link>
                         <Link href="/auth/register">
-                            <Button className="bg-black hover:bg-black text-white px-4 py-2 rounded-lg font-small transition-all cursor-pointer transition-all hover:bg-gray-800">
+                            <Button className="w-full bg-violet-700 text-white px-4 py-2 rounded-md cursor-pointer transition-colors hover:bg-violet-800">
                                 Registrarse
                             </Button>
                         </Link>

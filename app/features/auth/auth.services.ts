@@ -28,6 +28,33 @@ export async function login(data: LoginInput): Promise<AuthResponse> {
     }
 }
 
+const GOOGLE_PREFIX = "/auth/google/api/v1";
+
+export async function getGoogleAuthorizationUrl(): Promise<string> {
+    try {
+        // Also sets the backend's OAuth CSRF cookie, checked again on the callback
+        const response = await api.get<{ authorization_url: string }>(`${GOOGLE_PREFIX}/authorize`);
+        return response.data.authorization_url;
+    } catch (error) {
+        if (isAxiosError(error) && !error.response) throw new AuthError("No se pudo conectar con el servidor. Revisá tu conexión.");
+        throw new AuthError("No se pudo iniciar sesión con Google. Volvé a intentar en unos minutos.");
+    }
+}
+
+// `search` is the query string Google sent back (?code=...&state=...)
+export async function loginWithGoogleCallback(search: string): Promise<void> {
+    try {
+        await api.get(`${GOOGLE_PREFIX}/callback${search}`);
+    } catch (error) {
+        if (isAxiosError(error)) {
+            const status = error.response?.status;
+            if (status === 400) throw new AuthError("Google no pudo validar el inicio de sesión. Volvé a intentarlo desde el login.");
+            if (!error.response) throw new AuthError("No se pudo conectar con el servidor. Revisá tu conexión.");
+        }
+        throw new AuthError("No se pudo iniciar sesión con Google. Volvé a intentar en unos minutos.");
+    }
+}
+
 export async function register(data: RegisterInput): Promise<AuthResponse> {
     try {
         const response = await api.post<AuthResponse>(`${AUTH_PREFIX}/register`, data);

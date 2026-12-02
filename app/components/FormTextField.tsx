@@ -30,11 +30,11 @@ export function FormTextField<TIn extends FieldValues, TOut extends FieldValues>
                     isInvalid={!!error}
                     className="flex min-w-0 flex-col gap-1.5"
                 >
-                    <Label className="text-[13px] font-medium text-slate-900">{label}</Label>
+                    <Label className="text-[13px] font-medium text-gray-900">{label}</Label>
                     {multiline
                         ? <TextArea ref={field.ref} placeholder={placeholder} />
                         : <Input ref={field.ref} placeholder={placeholder} className="h-10 w-full" />}
-                    {hint && !error && <p className="text-[13px] text-slate-500">{hint}</p>}
+                    {hint && !error && <p className="text-[13px] text-gray-500">{hint}</p>}
                     <FieldError className="text-[13px] text-red-700">{error?.message}</FieldError>
                 </TextField>
             )}

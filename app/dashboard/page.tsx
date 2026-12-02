@@ -1,8 +1,10 @@
 "use client";
 
 import { motion, type Variants } from "motion/react";
+
 import SidebarLogged from "@/app/components/SidebarLogged";
-import TablePostulations from "../features/postulations/components/TablePostulations";
+import PostulationsSection from "@/app/features/postulations/components/PostulationsSection";
+import PostulationCounts from "@/app/features/postulations/components/PostulationCounts";
 
 const container: Variants = {
     hidden: {},
@@ -39,7 +41,11 @@ export default function Page() {
                         </div>
 
                         <motion.div variants={item}>
-                            <TablePostulations />
+                            <PostulationCounts />
+                        </motion.div>
+
+                        <motion.div variants={item}>
+                            <PostulationsSection />
                         </motion.div>
                     </motion.div>
                 </section>
