@@ -6,6 +6,7 @@ import { usePostulations } from "@/app/features/postulations/hooks/usePostulatio
 
 import PostulationsHeader from "@/app/features/postulations/components/PostulationsHeader";
 import PostulationTable from "@/app/features/postulations/components/PostulationTable";
+import PostulationCards from "@/app/features/postulations/components/PostulationCards";
 
 import UpdateFormPostulation from "@/app/features/postulations/components/forms/UpdateFormPostulation";
 import DeleteFormPostulation from "@/app/features/postulations/components/forms/DeleteFormPostulation";
@@ -39,6 +40,14 @@ export default function PostulationsSection() {
             {error && <p className="text-sm text-red-500">{error}</p>}
 
             <PostulationTable
+                postulations={postulations}
+                loading={loading}
+                onEdit={setEditing}
+                onDelete={setDeleting}
+            />
+
+            {/* The table is md+ only; these cards are its small-screen version */}
+            <PostulationCards
                 postulations={postulations}
                 loading={loading}
                 onEdit={setEditing}
