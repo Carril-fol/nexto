@@ -12,6 +12,9 @@ const AUTH_PREFIX = "/auth/api/v1";
 
 export class AuthError extends Error { }
 
+// Right credentials, but the email isn't verified yet: the UI offers to resend the email
+export class UnverifiedEmailError extends AuthError { }
+
 export async function login(data: LoginInput): Promise<AuthResponse> {
     try {
         const response = await api.post<AuthResponse>(`${AUTH_PREFIX}/login`, data);
@@ -19,12 +22,45 @@ export async function login(data: LoginInput): Promise<AuthResponse> {
     } catch (error) {
         if (isAxiosError(error)) {
             const status = error.response?.status;
-            if (status === 401) throw new AuthError("El email o la contraseña no son correctos.");
+            if (status === 400 && error.response?.data?.detail === "LOGIN_USER_NOT_VERIFIED") {
+                throw new UnverifiedEmailError("Todavía no verificaste tu email. Revisá tu casilla o pedí un mail nuevo.");
+            }
+            // The backend answers 400 LOGIN_BAD_CREDENTIALS
+            if (status === 400 || status === 401) throw new AuthError("El email o la contraseña no son correctos.");
             if (status === 422) throw new AuthError("Revisá el email y la contraseña.");
             if (status === 429) throw new AuthError("Hiciste muchos intentos seguidos. Esperá un minuto y volvé a probar.");
             if (!error.response) throw new AuthError("No se pudo conectar con el servidor. Revisá tu conexión.");
         }
         throw new AuthError("No se pudo iniciar sesión. Volvé a intentar en unos minutos.");
+    }
+}
+
+// The backend answers 202 whether or not the email exists, so this never reveals accounts
+export async function requestVerifyEmail(email: string): Promise<void> {
+    try {
+        await api.post(`${AUTH_PREFIX}/request-verify-token`, { email });
+    } catch (error) {
+        if (isAxiosError(error)) {
+            if (error.response?.status === 429) throw new AuthError("Ya pediste varios mails. Esperá unos minutos y volvé a probar.");
+            if (!error.response) throw new AuthError("No se pudo conectar con el servidor. Revisá tu conexión.");
+        }
+        throw new AuthError("No se pudo enviar el mail. Volvé a intentar en unos minutos.");
+    }
+}
+
+export async function verifyEmail(token: string): Promise<void> {
+    try {
+        await api.get(`${AUTH_PREFIX}/verify-email`, { params: { token } });
+    } catch (error) {
+        if (isAxiosError(error)) {
+            const detail = error.response?.data?.detail;
+            // Clicked the link twice: the account is verified, which is what the user wanted
+            if (detail === "VERIFY_USER_ALREADY_VERIFIED") return;
+            if (detail === "VERIFY_USER_BAD_TOKEN") throw new AuthError("El link no es válido o ya venció. Iniciá sesión para pedir uno nuevo.");
+            if (error.response?.status === 429) throw new AuthError("Hiciste muchos intentos seguidos. Esperá un minuto y volvé a probar.");
+            if (!error.response) throw new AuthError("No se pudo conectar con el servidor. Revisá tu conexión.");
+        }
+        throw new AuthError("No se pudo verificar tu email. Volvé a intentar en unos minutos.");
     }
 }
 
@@ -64,11 +100,11 @@ export async function register(data: RegisterInput): Promise<AuthResponse> {
             const status = error.response?.status;
             const detail = error.response?.data?.detail;
 
-            if (status === 409) {
-                if (typeof detail === "string" && detail.includes("username")) {
-                    throw new AuthError("Ese nombre de usuario ya está en uso. Probá con otro.");
-                }
+            if (status === 400 && detail === "REGISTER_USER_ALREADY_EXISTS") {
                 throw new AuthError("Ya existe una cuenta con ese email. Iniciá sesión o usá otro.");
+            }
+            if (status === 400 && detail?.code === "REGISTER_INVALID_PASSWORD") {
+                throw new AuthError("La contraseña no cumple los requisitos: 8 a 128 caracteres sin espacios, con una mayúscula, una minúscula, un número y un carácter especial.");
             }
             if (status === 422) throw new AuthError("Revisá los datos del formulario.");
             if (status === 429) throw new AuthError("Hiciste muchos intentos seguidos. Esperá un minuto y volvé a probar.");

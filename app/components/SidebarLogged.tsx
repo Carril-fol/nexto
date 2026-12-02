@@ -2,16 +2,18 @@
 
 import Link from 'next/link';
 import { useState } from 'react';
+import { useRouter } from 'next/navigation';
 import { Button, Dropdown, Label } from '@heroui/react';
 import { Briefcase, FileText, ClipboardList } from 'lucide-react';
 import Logo from '@/app/components/Logo';
 
 function UserMenuItems() {
+    const router = useRouter();
     return (
         <Dropdown.Popover>
-            <Dropdown.Menu onAction={(key) => console.log(`Selected: ${key}`)}>
-                <Dropdown.Item id="new-file" textValue="New file">
-                    <Label>Settings</Label>
+            <Dropdown.Menu onAction={(key) => { if (key === "configurations") router.push("/configurations"); }}>
+                <Dropdown.Item id="configurations" textValue="Configuración">
+                    <Label>Configuración</Label>
                 </Dropdown.Item>
                 <Dropdown.Item id="delete-file" textValue="Delete file" variant="danger">
                     <Label>Logout</Label>

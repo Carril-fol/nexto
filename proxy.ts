@@ -1,9 +1,20 @@
 import { NextResponse } from 'next/server'
 import type { NextRequest } from 'next/server'
 
+const SESSION_COOKIE = 'tracker_auth'
+
 export function proxy(request: NextRequest) {
-    const loggedIn = request.cookies.has('tracker_auth')
     const isAuthPage = request.nextUrl.pathname.startsWith('/auth')
+
+    // The API rejected the cookie (see the 401 interceptor in app/lib/api.ts). It's HttpOnly, so
+    // only a server response can delete it; without this, /auth would bounce back to /dashboard.
+    if (isAuthPage && request.nextUrl.searchParams.get('session') === 'expired') {
+        const response = NextResponse.next()
+        response.cookies.delete(SESSION_COOKIE)
+        return response
+    }
+
+    const loggedIn = request.cookies.has(SESSION_COOKIE)
 
     if (!loggedIn && !isAuthPage) {
         return NextResponse.redirect(new URL('/auth/login', request.url))
@@ -15,5 +26,5 @@ export function proxy(request: NextRequest) {
 }
 
 export const config = {
-    matcher: ['/dashboard/:path*', '/auth/:path*'],
+    matcher: ['/dashboard/:path*', '/configurations/:path*', '/auth/:path*'],
 }
