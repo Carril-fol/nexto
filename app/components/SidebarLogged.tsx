@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { useState } from 'react';
 import { Button, Dropdown, Label } from '@heroui/react';
 import { Briefcase, FileText, ClipboardList } from 'lucide-react';
+import Logo from '@/app/components/Logo';
 
 function UserMenuItems() {
     return (
@@ -36,8 +37,8 @@ export default function SidebarLogged() {
                         <path strokeLinecap="round" strokeLinejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
                     </svg>
                 </Button>
-                <Link href="/" className="ml-4 text-xl font-bold tracking-wider text-black">
-                    nexto.
+                <Link href="/" className="ml-4">
+                    <Logo />
                 </Link>
             </div>
 
@@ -61,8 +62,8 @@ export default function SidebarLogged() {
                 <div>
                     {/* Logo */}
                     <div className="flex items-center h-16 px-6 border-b border-gray-100">
-                        <Link href="/" className="text-xl font-bold tracking-wider text-black">
-                            nexto.
+                        <Link href="/">
+                            <Logo />
                         </Link>
                     </div>
 
@@ -76,18 +77,11 @@ export default function SidebarLogged() {
                             Postulaciones
                         </Link>
                         <Link
-                            href="/dashboard"
+                            href="/dashboard/curriculums"
                             className="flex items-center gap-3 px-3 py-2 rounded-md hover:bg-gray-100"
                         >
                             <FileText className="h-5 w-5 text-gray-500" />
                             Curriculums
-                        </Link>
-                        <Link
-                            href="/dashboard"
-                            className="flex items-center gap-3 px-3 py-2 rounded-md hover:bg-gray-100"
-                        >
-                            <ClipboardList className="h-5 w-5 text-gray-500" />
-                            Postulaciones
                         </Link>
                     </nav>
                 </div>
