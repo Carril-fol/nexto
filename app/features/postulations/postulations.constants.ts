@@ -1,7 +1,19 @@
 export const STATUS = {
-    applied: ["Aplicado", "text-nx-applied"],
-    interview: ["Entrevista", "text-nx-interview"],
-    offer: ["Oferta", "text-nx-offer"],
-    rejected: ["Rechazado", "text-nx-rejected"],
-    withdrawn: ["Retirado", "text-nx-withdrawn"],
+    applied: "Aplicado",
+    interview: "Entrevista",
+    offer: "Oferta",
+    rejected: "Rechazado",
+    withdrawn: "Retirado",
+    deleted: "Eliminado",
 } as const;
+
+export const STATUS_KEYS = Object.keys(STATUS) as (keyof typeof STATUS)[];
+
+export const COLUMNS = [
+    "Posición",
+    "Estado",
+    "Link",
+    "CV",
+    "Actualización",
+    "Acciones",
+];
