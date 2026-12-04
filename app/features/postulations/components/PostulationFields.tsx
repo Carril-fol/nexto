@@ -1,6 +1,6 @@
 import { FormTextField } from "@/app/components/FormTextField";
 import { FormSelectField } from "@/app/components/FormSelectField";
-import { MODALITY_OPTIONS, NO_CURRICULUM, STATUS_OPTIONS } from "@/app/features/postulations/postulations.constants";
+import { MODALITY_OPTIONS, NO_CURRICULUM, PRIORITY_OPTIONS, STATUS_OPTIONS } from "@/app/features/postulations/postulations.constants";
 import { useCurriculums } from "@/app/features/curriculums/hooks/useCurriculums";
 import CurriculumDropzone from "@/app/features/curriculums/components/CurriculumDropzone";
 
@@ -19,6 +19,7 @@ export default function PostulationFields({ control, file, onFileChange }: Postu
             <FormTextField control={control} name="link" label="Link" type="url" placeholder="https://..." />
             <FormTextField control={control} name="description" label="Descripción (opcional)" placeholder="Notas sobre la postulación..." multiline />
             <FormSelectField control={control} name="status" label="Estado" options={STATUS_OPTIONS} placeholder="Seleccioná un estado" />
+            <FormSelectField control={control} name="priority" label="Prioridad (opcional)" options={PRIORITY_OPTIONS} />
             <FormTextField control={control} name="salary" label="Salario (opcional)" placeholder="USD 2000 - 2500" />
             <FormSelectField control={control} name="modality" label="Modalidad (opcional)" options={MODALITY_OPTIONS} />
             <FormTextField control={control} name="source" label="Fuente (opcional)" placeholder="LinkedIn, referido..." />

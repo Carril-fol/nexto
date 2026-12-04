@@ -1,5 +1,5 @@
 import * as z from "zod";
-import { NO_CURRICULUM, NO_MODALITY } from "@/app/features/postulations/postulations.constants";
+import { NO_CURRICULUM, NO_MODALITY, NO_PRIORITY } from "@/app/features/postulations/postulations.constants";
 
 // Optional text: an empty input is sent as null. Max lengths mirror the backend
 const optionalText = (max: number) =>
@@ -13,6 +13,7 @@ export const PostulationSchema = z.object({
     description: z.string().trim().optional(),
     salary: optionalText(100),
     modality: z.enum([NO_MODALITY, "remote", "hybrid", "onsite"]).default(NO_MODALITY).transform((value) => (value === NO_MODALITY ? null : value)),
+    priority: z.enum([NO_PRIORITY, "favorite", "high", "medium", "low"]).default(NO_PRIORITY).transform((value) => (value === NO_PRIORITY ? null : value)),
     source: optionalText(100),
     recruiter: optionalText(200),
     curriculum_id: z.string().default(NO_CURRICULUM).transform((id) => (id === NO_CURRICULUM ? null : id)),

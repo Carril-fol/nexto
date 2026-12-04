@@ -15,6 +15,17 @@ export const MODALITY_OPTIONS = [
     { id: "onsite", label: "Presencial" },
 ];
 
+// Select option for "no priority"; the API expects null
+export const NO_PRIORITY = "none";
+
+export const PRIORITY_OPTIONS = [
+    { id: NO_PRIORITY, label: "Sin prioridad" },
+    { id: "favorite", label: "Favorita" },
+    { id: "high", label: "Alta" },
+    { id: "medium", label: "Media" },
+    { id: "low", label: "Baja" },
+];
+
 export const STATUS = {
     applied: "Aplicado",
     interview: "Entrevista",
