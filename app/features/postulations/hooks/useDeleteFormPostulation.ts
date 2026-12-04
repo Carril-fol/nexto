@@ -2,13 +2,8 @@ import { useState } from "react";
 
 import { deletePostulations } from "@/app/features/postulations/postulations.services";
 
-type Props = {
-    id: string;
-    onDeleted: () => void;
-    onClose: () => void;
-}
-
-export const useDeleteFormPostulation = ({ id, onDeleted, onClose }: Props) => {
+import type { UseDeleteFormPostulationParams } from "@/app/features/postulations/postulations.type";
+export const useDeleteFormPostulation = ({ id, onDeleted, onClose }: UseDeleteFormPostulationParams) => {
     const [isSubmitting, setIsSubmitting] = useState(false);
     const [error, setError] = useState<string | null>(null);
 

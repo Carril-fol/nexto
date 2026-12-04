@@ -2,8 +2,7 @@
 
 import { Accordion } from "@heroui/react";
 import { motion, type Variants } from "motion/react";
-
-const REPOSITORY_URL = "https://github.com/Carril-fol/nexto-api";
+import { REPOSITORY_URL, QUESTIONS_AND_ANSWERS } from "@/app/features/landing/landing.constants";
 
 const container: Variants = {
     hidden: { opacity: 0 },
@@ -27,30 +26,6 @@ const item: Variants = {
         },
     },
 };
-
-// TODO: revisá que cada respuesta describa exactamente cómo funciona hoy la app.
-const questionsAndAnswers = [
-    {
-        question: "¿Es completamente gratis?",
-        answer: "Sí. No hay planes pagos, límites de postulaciones ni funciones bloqueadas.",
-    },
-    {
-        question: "¿Dónde se guardan mis datos?",
-        answer: "En nuestra base de datos, asociados a tu cuenta. Solo vos podés verlos y no los compartimos con nadie.",
-    },
-    {
-        question: "¿Puedo borrar mi cuenta?",
-        answer: "Sí. Al eliminar tu cuenta se borran también todas tus postulaciones.",
-    },
-    {
-        question: "¿Se conecta con LinkedIn u otros portales?",
-        answer: "Por ahora no. Las postulaciones se cargan a mano, con la empresa, el puesto y el link a la oferta.",
-    },
-    {
-        question: "¿Puedo ver el código?",
-        answer: "Sí, el proyecto es de código abierto bajo licencia MIT. Podés revisarlo, proponer cambios o hostearlo vos mismo.",
-    },
-];
 
 export default function QuestionsSection() {
     return (
@@ -92,7 +67,7 @@ export default function QuestionsSection() {
 
                 <motion.div variants={item} className="w-full">
                     <Accordion className="w-full">
-                        {questionsAndAnswers.map(({ question, answer }) => (
+                        {QUESTIONS_AND_ANSWERS.map(({ question, answer }) => (
                             <Accordion.Item key={question}>
                                 <Accordion.Heading>
                                     <Accordion.Trigger className="text-left text-base font-semibold">

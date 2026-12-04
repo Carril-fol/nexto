@@ -1,7 +1,7 @@
 "use client";
 
 import { motion, type Variants } from "motion/react";
-
+import { STEPS } from "@/app/features/landing/landing.constants";
 
 const container: Variants = {
     hidden: { opacity: 0 },
@@ -25,30 +25,6 @@ const item: Variants = {
         },
     },
 };
-
-const steps = [
-    {
-        number: "01",
-        title: "Agregá la oferta",
-        description: "Empresa, puesto y link.",
-        content:
-            "Cargá cada postulación en segundos, apenas aplicás. Nada se te pierde entre pestañas y mails.",
-    },
-    {
-        number: "02",
-        title: "Actualizá el estado",
-        description: "De enviada a oferta.",
-        content:
-            "Marcá en qué etapa está cada proceso: enviada, entrevista, prueba técnica, rechazada u oferta.",
-    },
-    {
-        number: "03",
-        title: "Mirá tu progreso",
-        description: "Todo de un vistazo.",
-        content:
-            "Sabé cuántas postulaciones tenés activas, cuáles esperan respuesta y dónde conviene hacer seguimiento.",
-    },
-];
 
 export default function FunctionsSection() {
     return (
@@ -78,7 +54,7 @@ export default function FunctionsSection() {
                 </div>
 
                 <ol className="grid w-full grid-cols-1 gap-10 md:grid-cols-3 md:gap-8">
-                    {steps.map((step) => (
+                    {STEPS.map((step) => (
                         <motion.li
                             key={step.number}
                             variants={item}

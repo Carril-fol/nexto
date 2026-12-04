@@ -4,19 +4,27 @@ import Link from 'next/link';
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { Button, Dropdown, Label } from '@heroui/react';
-import { Briefcase, FileText, ClipboardList } from 'lucide-react';
+import { Briefcase, CalendarClock, FileText, Settings } from 'lucide-react';
 import Logo from '@/app/components/Logo';
+import { useLogout } from '@/app/features/auth/hooks/useLogout';
+import { displayName, initials, useMe } from '@/app/features/users/hooks/useMe';
 
 function UserMenuItems() {
     const router = useRouter();
+    const { onLogout } = useLogout();
     return (
         <Dropdown.Popover>
-            <Dropdown.Menu onAction={(key) => { if (key === "configurations") router.push("/configurations"); }}>
+            <Dropdown.Menu
+                onAction={(key) => {
+                    if (key === "configurations") router.push("/configurations");
+                    if (key === "logout") onLogout();
+                }}
+            >
                 <Dropdown.Item id="configurations" textValue="Configuración">
                     <Label>Configuración</Label>
                 </Dropdown.Item>
-                <Dropdown.Item id="delete-file" textValue="Delete file" variant="danger">
-                    <Label>Logout</Label>
+                <Dropdown.Item id="logout" textValue="Cerrar sesión" variant="danger">
+                    <Label>Cerrar sesión</Label>
                 </Dropdown.Item>
             </Dropdown.Menu>
         </Dropdown.Popover>
@@ -25,6 +33,7 @@ function UserMenuItems() {
 
 export default function SidebarLogged() {
     const [isOpen, setIsOpen] = useState(false);
+    const { data: me } = useMe();
 
     return (
         <>
@@ -39,7 +48,7 @@ export default function SidebarLogged() {
                         <path strokeLinecap="round" strokeLinejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
                     </svg>
                 </Button>
-                <Link href="/" className="ml-4">
+                <Link href="/dashboard" className="ml-4">
                     <Logo />
                 </Link>
             </div>
@@ -64,7 +73,7 @@ export default function SidebarLogged() {
                 <div>
                     {/* Logo */}
                     <div className="flex items-center h-16 px-6 border-b border-gray-100">
-                        <Link href="/">
+                        <Link href="/dashboard">
                             <Logo />
                         </Link>
                     </div>
@@ -85,14 +94,31 @@ export default function SidebarLogged() {
                             <FileText className="h-5 w-5 text-gray-500" />
                             Curriculums
                         </Link>
+                        <Link
+                            href="/dashboard/interviews"
+                            className="flex items-center gap-3 px-3 py-2 rounded-md hover:bg-gray-100"
+                        >
+                            <CalendarClock className="h-5 w-5 text-gray-500" />
+                            Entrevistas
+                        </Link>
                     </nav>
                 </div>
 
                 {/* Menú de usuario (abajo del sidebar) */}
                 <div className="px-3 py-4 border-t border-gray-100">
                     <Dropdown>
-                        <Button aria-label="Menú de usuario" className="w-full bg-transparent text-black border border-black rounded-md">
-                            Nombre de usuario
+                        <Button
+                            aria-label="Menú de usuario"
+                            className="h-auto w-full justify-start gap-3 rounded-xl border border-gray-200 bg-white p-3 text-left text-black hover:bg-gray-50"
+                        >
+                            <span aria-hidden className="flex size-10 shrink-0 items-center justify-center rounded-full bg-gray-900 text-sm font-medium text-white">
+                                {me ? initials(me) : ""}
+                            </span>
+                            <span className="flex min-w-0 flex-1 flex-col">
+                                <span className="truncate font-semibold">{me ? displayName(me) : "Mi cuenta"}</span>
+                                <span className="text-xs text-nx-muted">Mi cuenta</span>
+                            </span>
+                            <Settings aria-hidden className="size-4 shrink-0 text-nx-muted" />
                         </Button>
                         <UserMenuItems />
                     </Dropdown>

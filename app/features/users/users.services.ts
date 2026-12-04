@@ -2,6 +2,7 @@ import { isAxiosError } from "axios";
 
 import { api } from "@/app/lib/api";
 import { ProfileInput } from "@/app/features/users/users.schema";
+import { USERS_PREFIX } from "@/app/features/users/users.constants";
 
 export type Me = {
     id: string;
@@ -11,8 +12,6 @@ export type Me = {
 };
 
 export class UserError extends Error { }
-
-const USERS_PREFIX = "/users/api/v1";
 
 export async function getMe(): Promise<Me> {
     const response = await api.get<Me>(`${USERS_PREFIX}/me`);

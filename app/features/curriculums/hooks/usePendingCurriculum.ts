@@ -9,7 +9,7 @@ export const usePendingCurriculum = () => {
 
     const uploadPending = async (): Promise<string | null> => {
         if (!file) return null;
-        const id = await uploadCurriculum(file, curriculumNameFromFile(file));
+        const id = await uploadCurriculum({ file, name: curriculumNameFromFile(file) });
         // Clear it so a retry after a later failure doesn't upload it twice
         setFile(null);
         mutate("curriculums");

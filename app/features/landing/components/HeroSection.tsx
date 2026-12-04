@@ -4,13 +4,7 @@ import { Button, Chip } from "@heroui/react";
 import { motion, type Variants } from "motion/react";
 
 import { STATUS } from "@/app/features/postulations/postulations.constants";
-
-const previewRows = [
-    { position: "Frontend Developer", company: "Empresa Norte", status: "interview", date: "12 oct" },
-    { position: "Diseñador UX/UI", company: "Estudio Sur", status: "applied", date: "9 oct" },
-    { position: "Full Stack Developer", company: "Grupo Este", status: "offer", date: "3 oct" },
-    { position: "Analista de Datos", company: "Compañía Oeste", status: "rejected", date: "28 sep" },
-] as const;
+import { PREVIEW_ROWS } from "@/app/features/landing/landing.constants";
 
 const container: Variants = {
     hidden: { opacity: 0 },
@@ -69,7 +63,7 @@ export default function HeroSection() {
                     whileTap={{ scale: 0.97 }}
                 >
                     <Button
-                        className="rounded-md bg-violet-700 p-6 transition-colors duration-200 ease-in-out hover:bg-violet-800"
+                        className="btn-primary p-6 transition-colors duration-200 ease-in-out"
                         size="lg"
                     >
                         Empezar gratis
@@ -86,7 +80,7 @@ export default function HeroSection() {
                         Mis postulaciones
                     </div>
                     <ul>
-                        {previewRows.map((row) => (
+                        {PREVIEW_ROWS.map((row) => (
                             <li
                                 key={row.position}
                                 className="flex items-center justify-between gap-3 border-b border-nx-line px-4 py-3 text-sm last:border-b-0 sm:px-6"

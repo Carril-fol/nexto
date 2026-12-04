@@ -2,17 +2,13 @@
 
 import { Modal, Button, Form } from "@heroui/react";
 
-import { Postulation } from "@/app/features/postulations/postulations.schema";
 import { useUpdateFormPostulation } from "@/app/features/postulations/hooks/useUpdateFormPostulation";
 import PostulationFields from "@/app/features/postulations/components/PostulationFields";
+import StatusHistory from "@/app/features/postulations/components/StatusHistory";
+import InterviewsSection from "@/app/features/interviews/components/InterviewsSection";
 
-type Props = {
-    postulation: Postulation;
-    onUpdated: () => void;
-    onClose: () => void;
-};
-
-export default function UpdateFormPostulation({ postulation, onUpdated, onClose }: Props) {
+import type { UpdateFormPostulationProps } from "@/app/features/postulations/postulations.type";
+export default function UpdateFormPostulation({ postulation, onUpdated, onClose }: UpdateFormPostulationProps) {
     const { onSubmit, form, file, setFile } = useUpdateFormPostulation({ postulation, onUpdated, onClose })
     const { control, formState: { errors, isSubmitting } } = form;
 
@@ -20,24 +16,28 @@ export default function UpdateFormPostulation({ postulation, onUpdated, onClose 
         <Modal isOpen onOpenChange={(open) => { if (!open) onClose(); }}>
             <Modal.Backdrop>
                 <Modal.Container>
-                    <Modal.Dialog className="sm:max-w-[420px]">
+                    <Modal.Dialog className="sm:max-w-[640px]">
                         <Modal.CloseTrigger />
                         <Modal.Header className="mb-5">
                             <Modal.Heading>Editar postulación</Modal.Heading>
                         </Modal.Header>
 
-                        <Form onSubmit={onSubmit} validationBehavior="aria" className="flex flex-col gap-4">
+                        <Form onSubmit={onSubmit} validationBehavior="aria" className="flex min-h-0 flex-col gap-4">
                             <Modal.Body className="flex flex-col gap-4">
                                 {errors.root && <p role="alert" className="text-red-500 text-sm">{errors.root.message}</p>}
 
                                 <PostulationFields control={control} file={file} onFileChange={setFile} />
+
+                                <InterviewsSection applicationId={postulation.id} />
+
+                                <StatusHistory id={postulation.id} />
                             </Modal.Body>
 
                             <Modal.Footer className="flex gap-2">
-                                <Button variant="secondary" className="flex-1 bg-white border border-black text-black rounded-md" slot="close">
+                                <Button variant="secondary" className="btn-cancel flex-1" slot="close">
                                     Cancelar
                                 </Button>
-                                <Button type="submit" isDisabled={isSubmitting} className="flex-1 bg-violet-700 rounded-md hover:bg-violet-800">
+                                <Button type="submit" isDisabled={isSubmitting} className="btn-primary flex-1">
                                     {isSubmitting ? "Guardando..." : "Guardar"}
                                 </Button>
                             </Modal.Footer>

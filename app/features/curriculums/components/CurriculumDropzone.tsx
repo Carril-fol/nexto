@@ -5,16 +5,11 @@ import { FileText, Upload, X } from "lucide-react";
 
 import { validateCurriculumFile } from "@/app/features/curriculums/curriculums.services";
 
-type Props = {
-    file: File | null;
-    onChange: (file: File | null) => void;
-    hint?: string;
-};
-
+import type { CurriculumDropzoneProps } from "@/app/features/curriculums/curriculums.type";
 const formatSize = (bytes: number) =>
     bytes < 1024 * 1024 ? `${Math.max(1, Math.round(bytes / 1024))} KB` : `${(bytes / 1024 / 1024).toFixed(1)} MB`;
 
-export default function CurriculumDropzone({ file, onChange, hint }: Props) {
+export default function CurriculumDropzone({ file, onChange, hint }: CurriculumDropzoneProps) {
     const inputId = useId();
     const [isDragging, setIsDragging] = useState(false);
     const [error, setError] = useState<string | null>(null);

@@ -3,15 +3,10 @@
 import { useState } from "react";
 import { Modal, Button } from "@heroui/react";
 
-import { Curriculum, deleteCurriculum } from "@/app/features/curriculums/curriculums.services";
+import { deleteCurriculum } from "@/app/features/curriculums/curriculums.services";
 
-type Props = {
-    curriculum: Curriculum;
-    onDeleted: () => void;
-    onClose: () => void;
-};
-
-export default function DeleteCurriculumForm({ curriculum, onDeleted, onClose }: Props) {
+import type { DeleteCurriculumFormProps } from "@/app/features/curriculums/curriculums.type";
+export default function DeleteCurriculumForm({ curriculum, onDeleted, onClose }: DeleteCurriculumFormProps) {
     const [isSubmitting, setIsSubmitting] = useState(false);
     const [error, setError] = useState<string | null>(null);
 
@@ -51,10 +46,10 @@ export default function DeleteCurriculumForm({ curriculum, onDeleted, onClose }:
                         </Modal.Body>
 
                         <Modal.Footer className="flex gap-2">
-                            <Button variant="secondary" className="flex-1 bg-white border border-black text-black rounded-md" slot="close">
+                            <Button variant="secondary" className="btn-cancel flex-1" slot="close">
                                 Cancelar
                             </Button>
-                            <Button onPress={onConfirm} isDisabled={isSubmitting} className="flex-1 bg-red-600 rounded-md text-white">
+                            <Button onPress={onConfirm} isDisabled={isSubmitting} className="btn-danger flex-1">
                                 {isSubmitting ? "Eliminando..." : "Eliminar"}
                             </Button>
                         </Modal.Footer>

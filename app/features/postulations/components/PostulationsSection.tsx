@@ -26,14 +26,22 @@ export default function PostulationsSection() {
         loadPostulations,
         handleDeleted,
         search,
+        status,
+        changeStatus,
+        sort,
+        changeSort,
         setPage,
     } = usePostulations();
 
     return (
-        <div className="flx flex-col gap-4">
+        <div className="flex flex-col gap-6">
             <PostulationsHeader
                 loading={loading}
                 search={search}
+                status={status}
+                onStatusChange={changeStatus}
+                sort={sort}
+                onSortChange={changeSort}
                 loadPostulations={loadPostulations}
             />
 

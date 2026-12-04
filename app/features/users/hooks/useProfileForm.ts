@@ -1,13 +1,13 @@
 import { useEffect } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import useSWR from "swr";
 
 import { ProfileSchema } from "@/app/features/users/users.schema";
-import { UserError, getMe, updateMe } from "@/app/features/users/users.services";
+import { useMe } from "@/app/features/users/hooks/useMe";
+import { UserError, updateMe } from "@/app/features/users/users.services";
 
 export const useProfileForm = () => {
-    const { data: me, error: loadError, isLoading, mutate } = useSWR("me", getMe, { revalidateOnFocus: false });
+    const { data: me, error: loadError, isLoading, mutate } = useMe();
     const form = useForm({
         resolver: zodResolver(ProfileSchema),
         defaultValues: { first_name: "", last_name: "" },

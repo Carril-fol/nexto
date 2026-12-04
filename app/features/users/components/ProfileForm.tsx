@@ -15,12 +15,12 @@ export default function ProfileForm() {
     return (
         <Form onSubmit={onSubmit} className="flex w-full flex-col gap-5">
             {errors.root && (
-                <p role="alert" className="rounded-md border border-red-200 bg-red-50 px-3 py-2 text-[13px] text-red-700">
+                <p role="alert" className="alert-error">
                     {errors.root.message}
                 </p>
             )}
             {isSubmitSuccessful && !isDirty && !errors.root && (
-                <p role="status" className="rounded-md border border-green-200 bg-green-50 px-3 py-2 text-[13px] text-green-700">
+                <p role="status" className="alert-success">
                     Guardamos tus datos.
                 </p>
             )}
@@ -31,7 +31,7 @@ export default function ProfileForm() {
             </div>
 
             <div className="flex flex-col gap-1.5">
-                <span className="text-[13px] font-medium text-gray-900">Email</span>
+                <span className="field-label">Email</span>
                 <p className="text-sm text-nx-muted">{email}</p>
             </div>
 
@@ -39,7 +39,7 @@ export default function ProfileForm() {
                 type="submit"
                 isPending={isSubmitting}
                 isDisabled={!isDirty}
-                className="self-start rounded-md bg-violet-700 text-white hover:bg-violet-800"
+                className="btn-primary self-start text-white"
             >
                 {isSubmitting ? "Guardando…" : "Guardar cambios"}
             </Button>

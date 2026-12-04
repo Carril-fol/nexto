@@ -2,13 +2,13 @@ import { isAxiosError } from "axios";
 
 import { api } from "@/app/lib/api";
 import { LoginInput, RegisterInput } from "@/app/features/auth/auth.schema";
+import { AUTH_PREFIX, GOOGLE_PREFIX, RESET_PREFIX } from "@/app/features/auth/auth.constants";
 
+import type { ResetPasswordParams } from "@/app/features/auth/auth.type";
 
 type AuthResponse = {
     msg: string;
 };
-
-const AUTH_PREFIX = "/auth/api/v1";
 
 export class AuthError extends Error { }
 
@@ -64,7 +64,45 @@ export async function verifyEmail(token: string): Promise<void> {
     }
 }
 
-const GOOGLE_PREFIX = "/auth/google/api/v1";
+// The backend answers 202 whether or not the email exists, so this never reveals accounts
+export async function forgotPassword(email: string): Promise<void> {
+    try {
+        await api.post(`${RESET_PREFIX}/forgot-password`, { email });
+    } catch (error) {
+        if (isAxiosError(error)) {
+            if (error.response?.status === 429) throw new AuthError("Ya pediste varios mails. Esperá unos minutos y volvé a probar.");
+            if (!error.response) throw new AuthError("No se pudo conectar con el servidor. Revisá tu conexión.");
+        }
+        throw new AuthError("No se pudo enviar el mail. Volvé a intentar en unos minutos.");
+    }
+}
+
+export class ResetTokenError extends AuthError { }
+
+export async function resetPassword({ token, password }: ResetPasswordParams): Promise<void> {
+    try {
+        await api.post(`${RESET_PREFIX}/reset-password`, { token, password });
+    } catch (error) {
+        if (isAxiosError(error)) {
+            const status = error.response?.status;
+            const detail = error.response?.data?.detail;
+            if (status === 400 && detail === "RESET_PASSWORD_BAD_TOKEN") {
+                throw new ResetTokenError("El link no es válido o ya venció. Pedí uno nuevo.");
+            }
+            if (status === 400 && detail?.code === "RESET_PASSWORD_INVALID_PASSWORD") {
+                throw new AuthError("La contraseña no cumple los requisitos: 8 a 128 caracteres sin espacios, con una mayúscula, una minúscula, un número y un carácter especial.");
+            }
+            if (status === 429) throw new AuthError("Hiciste muchos intentos seguidos. Esperá unos minutos y volvé a probar.");
+            if (!error.response) throw new AuthError("No se pudo conectar con el servidor. Revisá tu conexión.");
+        }
+        throw new AuthError("No se pudo cambiar la contraseña. Volvé a intentar en unos minutos.");
+    }
+}
+
+// Deletes the session cookie on the backend
+export async function logout(): Promise<void> {
+    await api.post(`${AUTH_PREFIX}/logout`);
+}
 
 export async function getGoogleAuthorizationUrl(): Promise<string> {
     try {

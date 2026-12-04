@@ -27,7 +27,7 @@ export function FormSelectField<TIn extends FieldValues, TOut extends FieldValue
                     onBlur={field.onBlur}
                     isInvalid={!!error}
                 >
-                    <Label className="text-[13px] font-medium text-gray-900">{label}</Label>
+                    <Label className="field-label">{label}</Label>
                     <Select.Trigger ref={field.ref}>
                         <Select.Value />
                         <Select.Indicator />

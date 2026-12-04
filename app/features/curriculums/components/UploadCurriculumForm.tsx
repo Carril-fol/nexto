@@ -38,7 +38,7 @@ export default function UploadCurriculumForm({ onUploaded }: { onUploaded: () =>
         setError(null);
         setIsSubmitting(true);
         try {
-            await uploadCurriculum(file, name.trim());
+            await uploadCurriculum({ file, name: name.trim() });
             onOpenChange(false);
             onUploaded();
         } catch (err) {
@@ -50,7 +50,7 @@ export default function UploadCurriculumForm({ onUploaded }: { onUploaded: () =>
 
     return (
         <>
-            <Button className="bg-violet-700 rounded-md p-5 hover:bg-violet-800" onPress={() => setIsOpen(true)}>
+            <Button className="btn-primary p-5" onPress={() => setIsOpen(true)}>
                 Subir curriculum
             </Button>
 
@@ -82,10 +82,10 @@ export default function UploadCurriculumForm({ onUploaded }: { onUploaded: () =>
                                 </Modal.Body>
 
                                 <Modal.Footer className="flex gap-2">
-                                    <Button variant="secondary" className="flex-1 bg-white border border-black text-black rounded-md" slot="close">
+                                    <Button variant="secondary" className="btn-cancel flex-1" slot="close">
                                         Cancelar
                                     </Button>
-                                    <Button type="submit" isDisabled={isSubmitting} className="flex-1 bg-violet-700 rounded-md hover:bg-violet-800">
+                                    <Button type="submit" isDisabled={isSubmitting} className="btn-primary flex-1">
                                         {isSubmitting ? "Subiendo..." : "Subir"}
                                     </Button>
                                 </Modal.Footer>

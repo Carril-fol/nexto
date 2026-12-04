@@ -2,30 +2,20 @@ import Link from "next/link";
 import { Button, Skeleton, Table } from "@heroui/react";
 import { Pencil, Trash2 } from "lucide-react";
 
-import type { Postulation } from "@/app/features/postulations/postulations.schema";
-import { COLUMNS } from "@/app/features/postulations/postulations.constants";
+import { COLUMNS, MODALITY_OPTIONS } from "@/app/features/postulations/postulations.constants";
 import { formatDate } from "@/app/features/postulations/postulations.utils";
 
 import StatusChip from "@/app/features/postulations/components/StatusChip";
 import CurriculumLink from "@/app/features/curriculums/components/CurriculumLink";
 
-type PostulationTableProps = {
-    postulations: Postulation[];
-    loading: boolean;
-    onEdit: (postulation: Postulation) => void;
-    onDelete: (postulation: Postulation) => void;
-};
-
-type PostulationRowsProps = Omit<PostulationTableProps, "loading">;
-type ActionsListProps = Pick<PostulationTableProps, "onEdit" | "onDelete"> & { postulation: Postulation };
-
+import type { ActionsListProps, PostulationListProps, PostulationRowsProps } from "@/app/features/postulations/postulations.type";
 export function OfferLink({ href }: { href: string }) {
     return (
         <Link
             href={href}
             target="_blank"
             rel="noreferrer"
-            className="text-nx-muted underline-offset-4 hover:underline"
+            className="text-nx-text underline underline-offset-4 decoration-nx-line hover:decoration-current"
         >
             Ver oferta ↗
         </Link>
@@ -86,13 +76,18 @@ const renderPostulationRows = ({ postulations, onEdit, onDelete }: PostulationRo
     return postulations.map((postulation) => (
         <Table.Row key={postulation.id}>
             <Table.Cell>
-                <div className="max-w-xs truncate font-medium">{postulation.position}</div>
-                <div className="max-w-xs truncate text-nx-muted">{postulation.company}</div>
+                <div className="max-w-xs truncate font-semibold">{postulation.position}</div>
+                <div className="max-w-xs truncate text-xs text-nx-muted">{postulation.company}</div>
             </Table.Cell>
 
             <Table.Cell>
                 <StatusChip status={postulation.status} />
             </Table.Cell>
+
+            <Table.Cell>{MODALITY_OPTIONS.find((option) => option.id === postulation.modality)?.label ?? "—"}</Table.Cell>
+            <Table.Cell>{postulation.salary || "—"}</Table.Cell>
+            <Table.Cell>{postulation.source || "—"}</Table.Cell>
+            <Table.Cell className="max-w-48 truncate">{postulation.recruiter || "—"}</Table.Cell>
 
             <Table.Cell>
                 <OfferLink href={postulation.link} />
@@ -113,11 +108,11 @@ const renderPostulationRows = ({ postulations, onEdit, onDelete }: PostulationRo
     ));
 };
 
-export default function PostulationTable({ postulations, loading, onEdit, onDelete }: PostulationTableProps) {
+export default function PostulationTable({ postulations, loading, onEdit, onDelete }: PostulationListProps) {
     return (
         <Table
             aria-busy={loading}
-            className="hidden w-full bg-transparent md:block shadow-none [&_th]:bg-transparent [&_th]:border-b [&_th]:border-nx-line [&_th]:px-3 [&_th]:py-3 [&_th]:text-left [&_th]:text-xs [&_th]:font-medium [&_th]:text-nx-muted [&_td]:whitespace-nowrap [&_td]:border-b [&_td]:border-nx-line [&_td]:px-3 [&_td]:py-4 [&_td]:text-sm [&_tr:last-child_td]:border-b-0"
+            className="hidden w-full overflow-hidden rounded-xl border border-nx-line bg-white shadow-none md:block [&_th]:border-b [&_th]:border-nx-line [&_th]:bg-gray-50 [&_th]:px-6 [&_th]:py-4 [&_th]:text-left [&_th]:text-xs [&_th]:font-medium [&_th]:uppercase [&_th]:tracking-wide [&_th]:text-nx-muted [&_td]:whitespace-nowrap [&_td]:border-b [&_td]:border-nx-line [&_td]:px-6 [&_td]:py-6 [&_td]:text-sm [&_tr:last-child_td]:border-b-0"
         >
             <Table.ScrollContainer>
                 <Table.Content aria-label="Mis postulaciones" className="min-w-[600px]">

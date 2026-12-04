@@ -15,7 +15,7 @@ export default function CurriculumsSection() {
     const { curriculums, loading, error, reload, download, deleting, setDeleting } = useCurriculums();
 
     return (
-        <div className="flex flex-col gap-4">
+        <div className="flex flex-col gap-6">
             <header className="flex items-center justify-between gap-3">
                 <h2 className="text-lg font-semibold">Mis curriculums</h2>
                 <UploadCurriculumForm onUploaded={reload} />
@@ -23,7 +23,7 @@ export default function CurriculumsSection() {
 
             {error && <p role="alert" className="text-sm text-red-500">{error}</p>}
 
-            <ul aria-busy={loading} aria-label="Mis curriculums" className="flex flex-col gap-3">
+            <ul aria-busy={loading} aria-label="Mis curriculums" className="flex flex-col gap-4">
                 {loading ? (
                     [1, 2].map((i) => (
                         <li key={i} className="rounded-xl border border-nx-line bg-nx-surface p-4">
@@ -34,7 +34,7 @@ export default function CurriculumsSection() {
                     <li className="py-4 text-sm text-nx-muted">Todavía no subiste ningún curriculum.</li>
                 ) : (
                     curriculums.map((curriculum) => (
-                        <li key={curriculum.id} className="flex items-center gap-4 rounded-xl border border-nx-line bg-nx-surface p-4 text-sm">
+                        <li key={curriculum.id} className="flex items-center gap-4 rounded-xl border border-nx-line bg-nx-surface p-5 text-sm">
                             <FileText className="size-6 shrink-0 text-violet-700" aria-hidden="true" />
 
                             <div className="min-w-0 flex-1">

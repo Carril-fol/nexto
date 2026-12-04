@@ -1,7 +1,9 @@
 import * as z from "zod";
+import { NO_CURRICULUM, NO_MODALITY } from "@/app/features/postulations/postulations.constants";
 
-// Select option for "no CV"; the API expects null
-export const NO_CURRICULUM = "none";
+// Optional text: an empty input is sent as null. Max lengths mirror the backend
+const optionalText = (max: number) =>
+    z.string().trim().max(max, `Máximo ${max} caracteres`).default("").transform((value) => value || null);
 
 export const PostulationSchema = z.object({
     position: z.string().trim().min(1, "Ingresá la posición"),
@@ -9,6 +11,10 @@ export const PostulationSchema = z.object({
     link: z.string().trim().min(1, "Ingresá el link"),
     status: z.enum(["applied", "interview", "offer", "rejected", "withdrawn"]).default("applied"),
     description: z.string().trim().optional(),
+    salary: optionalText(100),
+    modality: z.enum([NO_MODALITY, "remote", "hybrid", "onsite"]).default(NO_MODALITY).transform((value) => (value === NO_MODALITY ? null : value)),
+    source: optionalText(100),
+    recruiter: optionalText(200),
     curriculum_id: z.string().default(NO_CURRICULUM).transform((id) => (id === NO_CURRICULUM ? null : id)),
 })
 
@@ -17,6 +23,12 @@ export type Postulation = Omit<CreatePostulationSchema, "company"> & {
     company: string | null;
     created_at: string;
     updated_at: string;
+};
+
+// One entry of GET /{id}/history, oldest first
+export type PostulationStatusChange = {
+    status: Postulation["status"];
+    changed_at: string;
 };
 
 export type CreatePostulationSchema = z.infer<typeof PostulationSchema>;

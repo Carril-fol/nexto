@@ -1,28 +1,46 @@
 import { Button, Input } from "@heroui/react";
-import { RefreshCw } from "lucide-react";
+import { RefreshCw, Search } from "lucide-react";
+
+import { SORT_OPTIONS, STATUS_FILTER_OPTIONS } from "@/app/features/postulations/postulations.constants";
 
 import CreateFormPostulation from "@/app/features/postulations/components/forms/CreateFormPostulation";
 
-type PostulationsHeaderProps = {
-    loading: boolean;
-    search: (term: string) => void;
-    loadPostulations: () => void;
-};
+import FilterSelect from "@/app/components/FilterSelect";
+import type { PostulationSort, PostulationsHeaderProps, StatusFilter } from "@/app/features/postulations/postulations.type";
 
-export default function PostulationsHeader({ loading, search, loadPostulations }: PostulationsHeaderProps) {
+export default function PostulationsHeader({ loading, search, status, onStatusChange, sort, onSortChange, loadPostulations }: PostulationsHeaderProps) {
     return (
-        <header className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between mb-2">
-            <h2 className="text-lg font-semibold">Mis postulaciones</h2>
+        <header className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+            <div className="flex flex-col gap-1">
+                <span className="text-xs font-medium uppercase tracking-widest text-violet-700">Seguimiento</span>
+                <h2 className="text-xl font-semibold">Mis postulaciones</h2>
+                <p className="text-sm text-nx-muted">Organizá y seguí el progreso de tus oportunidades.</p>
+            </div>
 
-            <div className="flex items-center gap-3 sm:gap-5">
+            <div className="flex flex-wrap items-center gap-2">
+                <FilterSelect<StatusFilter>
+                    label="Filtrar por estado"
+                    value={status}
+                    options={STATUS_FILTER_OPTIONS as { id: StatusFilter; label: string }[]}
+                    onChange={onStatusChange}
+                />
+
+                <FilterSelect<PostulationSort>
+                    label="Ordenar postulaciones"
+                    value={sort}
+                    options={SORT_OPTIONS}
+                    onChange={onSortChange}
+                />
+
                 <form
-                    className="min-w-0 flex-1"
+                    className="relative min-w-0 flex-1 sm:w-48 sm:flex-none"
                     onSubmit={(e) => {
                         e.preventDefault();
                         search(String(new FormData(e.currentTarget).get("term") ?? ""));
                     }}
                 >
-                    <Input name="term" type="search" aria-label="Buscar postulaciones" placeholder="Buscar..." className="w-full" />
+                    <Search aria-hidden className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-nx-muted" />
+                    <Input name="term" type="search" aria-label="Buscar postulaciones" placeholder="Buscar..." className="w-full pl-9" />
                 </form>
 
                 <Button

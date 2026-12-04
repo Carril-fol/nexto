@@ -2,22 +2,31 @@ import { useState } from "react";
 import useSWR from "swr";
 
 import { Postulation } from "@/app/features/postulations/postulations.schema";
-import { getPostulations, searchPostulations } from "@/app/features/postulations/postulations.services";
+import { getPostulations } from "@/app/features/postulations/postulations.services";
 import { useCountPostulations } from "@/app/features/postulations/hooks/useCountPostulations";
+import { ALL_STATUS, PAGE_SIZE } from "@/app/features/postulations/postulations.constants";
 
-const PAGE_SIZE = 20;
+import type { PostulationSort, StatusFilter } from "@/app/features/postulations/postulations.type";
 
 export const usePostulations = () => {
     const [term, setTerm] = useState("");
+    const [status, setStatus] = useState<StatusFilter>(ALL_STATUS);
+    const [sort, setSort] = useState<PostulationSort>("newest");
     const [page, setPage] = useState(1);
     const [editing, setEditing] = useState<Postulation | null>(null);
     const [deleting, setDeleting] = useState<Postulation | null>(null);
 
     const offset = (page - 1) * PAGE_SIZE;
     const { data, error, isValidating, mutate } = useSWR(
-        ["postulations", term, page],
-        () => term ? searchPostulations(term, PAGE_SIZE, offset) : getPostulations(PAGE_SIZE, offset),
-        { keepPreviousData: true, revalidateOnFocus: false },
+        ["postulations", term, status, sort, page],
+        () => getPostulations({
+            limit: PAGE_SIZE,
+            offset,
+            q: term,
+            status: status === ALL_STATUS ? undefined : status,
+            sort,
+        }),
+        { keepPreviousData: true },
     );
 
     const { reloadCounts } = useCountPostulations();
@@ -26,6 +35,16 @@ export const usePostulations = () => {
 
     const search = (value: string) => {
         setTerm(value.trim());
+        setPage(1);
+    };
+
+    const changeStatus = (value: StatusFilter) => {
+        setStatus(value);
+        setPage(1);
+    };
+
+    const changeSort = (value: PostulationSort) => {
+        setSort(value);
         setPage(1);
     };
 
@@ -52,6 +71,10 @@ export const usePostulations = () => {
         loadPostulations,
         handleDeleted,
         search,
+        status,
+        changeStatus,
+        sort,
+        changeSort,
         page,
         setPage,
         totalPages: Math.ceil((data?.total ?? 0) / PAGE_SIZE),

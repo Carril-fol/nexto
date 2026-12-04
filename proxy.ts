@@ -16,6 +16,11 @@ export function proxy(request: NextRequest) {
 
     const loggedIn = request.cookies.has(SESSION_COOKIE)
 
+    // The landing is public; with a session it goes straight to the dashboard
+    if (request.nextUrl.pathname === '/') {
+        return loggedIn ? NextResponse.redirect(new URL('/dashboard', request.url)) : NextResponse.next()
+    }
+
     if (!loggedIn && !isAuthPage) {
         return NextResponse.redirect(new URL('/auth/login', request.url))
     }
@@ -26,5 +31,5 @@ export function proxy(request: NextRequest) {
 }
 
 export const config = {
-    matcher: ['/dashboard/:path*', '/configurations/:path*', '/auth/:path*'],
+    matcher: ['/', '/dashboard/:path*', '/configurations/:path*', '/auth/:path*'],
 }

@@ -7,7 +7,7 @@ export const useCurriculums = () => {
     const [deleting, setDeleting] = useState<Curriculum | null>(null);
     const [downloadError, setDownloadError] = useState<string | null>(null);
 
-    const { data, error, isLoading, mutate } = useSWR("curriculums", getCurriculums, { revalidateOnFocus: false });
+    const { data, error, isLoading, mutate } = useSWR("curriculums", getCurriculums);
 
     const download = async (curriculum: Curriculum) => {
         setDownloadError(null);
@@ -25,6 +25,7 @@ export const useCurriculums = () => {
         error: error ? "No se pudieron cargar los curriculums." : downloadError,
         reload: () => mutate(),
         download,
+        downloadError,
         deleting,
         setDeleting,
     };

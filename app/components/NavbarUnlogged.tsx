@@ -54,7 +54,7 @@ export default function NavbarUnlogged() {
                             </Button>
                         </Link>
                         <Link href="/auth/register">
-                            <Button className="bg-violet-700 text-white px-4 py-2 rounded-md cursor-pointer transition-colors hover:bg-violet-800">
+                            <Button className="btn-primary text-white px-4 py-2 cursor-pointer transition-colors">
                                 Registrarse
                             </Button>
                         </Link>
@@ -99,7 +99,7 @@ export default function NavbarUnlogged() {
                             </Button>
                         </Link>
                         <Link href="/auth/register">
-                            <Button className="w-full bg-violet-700 text-white px-4 py-2 rounded-md cursor-pointer transition-colors hover:bg-violet-800">
+                            <Button className="btn-primary w-full text-white px-4 py-2 cursor-pointer transition-colors">
                                 Registrarse
                             </Button>
                         </Link>

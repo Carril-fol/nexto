@@ -30,18 +30,18 @@ export default function Page() {
     return (
         <>
             <NavbarUnlogged />
-            <main className="flex min-h-[calc(100dvh-3.5rem)] items-center justify-center bg-gray-50 px-5 py-12">
-                <div className="w-full max-w-md rounded-xl bg-white p-8 text-center">
+            <main className="auth-shell">
+                <div className="auth-card text-center">
                     {state.status === "verifying" && <p className="text-sm text-gray-500">Verificando tu email…</p>}
                     {state.status === "verified" && (
                         <>
-                            <h1 className="text-2xl font-semibold tracking-tight text-gray-900">¡Email verificado!</h1>
+                            <h1 className="auth-title">¡Email verificado!</h1>
                             <p className="mt-1.5 text-sm text-gray-500">Ya podés iniciar sesión con tu cuenta.</p>
                         </>
                     )}
                     {state.status === "error" && <p role="alert" className="text-sm text-red-700">{state.message}</p>}
                     {state.status !== "verifying" && (
-                        <Link href="/auth/login" className="mt-4 inline-block text-sm font-medium text-violet-700 underline-offset-2 hover:underline">
+                        <Link href="/auth/login" className="nx-link mt-4 inline-block text-sm">
                             Ir a iniciar sesión
                         </Link>
                     )}

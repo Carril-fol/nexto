@@ -1,7 +1,9 @@
 import { isAxiosError } from "axios";
 
 import { api } from "@/app/lib/api";
+import { CURRICULUM_PREFIX, MAX_SIZE } from "@/app/features/curriculums/curriculums.constants";
 
+import type { UploadCurriculumParams } from "@/app/features/curriculums/curriculums.type";
 export type Curriculum = {
     id: string;
     name: string;
@@ -11,9 +13,6 @@ export type Curriculum = {
 };
 
 export class CurriculumError extends Error { }
-
-const CURRICULUM_PREFIX = "/curriculums/api/v1";
-const MAX_SIZE = 5 * 1024 * 1024;
 
 // Same limits as the backend, checked here only to answer faster
 export function validateCurriculumFile(file: File): string | null {
@@ -29,7 +28,7 @@ export async function getCurriculums(): Promise<Curriculum[]> {
     return response.data;
 }
 
-export async function uploadCurriculum(file: File, name: string): Promise<string> {
+export async function uploadCurriculum({ file, name }: UploadCurriculumParams): Promise<string> {
     const data = new FormData();
     data.append("file", file);
     data.append("name", name);

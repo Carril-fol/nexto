@@ -23,11 +23,11 @@ export default function Page() {
 
     return (
         <main className="flex min-h-dvh items-center justify-center bg-gray-50 px-5">
-            <div className="w-full max-w-md rounded-xl bg-white p-8 text-center">
+            <div className="auth-card text-center">
                 {error ? (
                     <>
                         <p role="alert" className="text-sm text-red-700">{error}</p>
-                        <Link href="/auth/login" className="mt-4 inline-block text-sm font-medium text-violet-700 underline-offset-2 hover:underline">
+                        <Link href="/auth/login" className="nx-link mt-4 inline-block text-sm">
                             Volver al login
                         </Link>
                     </>

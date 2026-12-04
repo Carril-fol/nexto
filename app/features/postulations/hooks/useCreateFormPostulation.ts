@@ -1,7 +1,8 @@
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 
-import { NO_CURRICULUM, PostulationSchema } from "@/app/features/postulations/postulations.schema";
+import { PostulationSchema } from "@/app/features/postulations/postulations.schema";
+import { NO_CURRICULUM, NO_MODALITY } from "@/app/features/postulations/postulations.constants";
 import { createPostulation, PostulationError } from "@/app/features/postulations/postulations.services"
 import { CurriculumError } from "@/app/features/curriculums/curriculums.services";
 import { usePendingCurriculum } from "@/app/features/curriculums/hooks/usePendingCurriculum";
@@ -9,7 +10,7 @@ import { usePendingCurriculum } from "@/app/features/curriculums/hooks/usePendin
 export const useCreateFormPostulation = (onCreated: () => void) => {
     const form = useForm({
         resolver: zodResolver(PostulationSchema),
-        defaultValues: { position: "", company: "", link: "", status: "applied", description: "", curriculum_id: NO_CURRICULUM }
+        defaultValues: { position: "", company: "", link: "", status: "applied", description: "", salary: "", modality: NO_MODALITY, source: "", recruiter: "", curriculum_id: NO_CURRICULUM }
     });
     const { file, setFile, uploadPending } = usePendingCurriculum();
 

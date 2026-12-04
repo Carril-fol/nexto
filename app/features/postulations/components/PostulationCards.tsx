@@ -1,20 +1,13 @@
 import { Skeleton } from "@heroui/react";
 
-import type { Postulation } from "@/app/features/postulations/postulations.schema";
 import { formatDate } from "@/app/features/postulations/postulations.utils";
 
 import StatusChip from "@/app/features/postulations/components/StatusChip";
 import CurriculumLink from "@/app/features/curriculums/components/CurriculumLink";
 import { ActionsList, OfferLink } from "@/app/features/postulations/components/PostulationTable";
 
-type PostulationCardsProps = {
-    postulations: Postulation[];
-    loading: boolean;
-    onEdit: (postulation: Postulation) => void;
-    onDelete: (postulation: Postulation) => void;
-};
-
-const renderCards = ({ postulations, loading, onEdit, onDelete }: PostulationCardsProps) => {
+import type { PostulationListProps } from "@/app/features/postulations/postulations.type";
+const renderCards = ({ postulations, loading, onEdit, onDelete }: PostulationListProps) => {
     if (loading) {
         return [1, 2, 3].map((card) => (
             <li key={card} className="rounded-xl border border-nx-line bg-nx-surface p-4">
@@ -51,7 +44,7 @@ const renderCards = ({ postulations, loading, onEdit, onDelete }: PostulationCar
     ));
 };
 
-export default function PostulationCards(props: PostulationCardsProps) {
+export default function PostulationCards(props: PostulationListProps) {
     return (
         <ul aria-busy={props.loading} aria-label="Mis postulaciones" className="flex flex-col gap-3 md:hidden">
             {renderCards(props)}

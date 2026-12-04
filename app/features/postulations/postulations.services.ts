@@ -1,22 +1,27 @@
 import { api, Page } from "@/app/lib/api";
-import { CreatePostulationSchema, UpdatePostulationSchema, Postulation } from "@/app/features/postulations/postulations.schema"
-import { STATUS } from "@/app/features/postulations/postulations.constants";
+import { CreatePostulationSchema, Postulation, PostulationStatusChange } from "@/app/features/postulations/postulations.schema"
+import { POSTULATION_PREFIX, STATUS } from "@/app/features/postulations/postulations.constants";
 
+import type { GetPostulationsParams, UpdatePostulationParams } from "@/app/features/postulations/postulations.type";
 export class PostulationError extends Error { }
-
-const POSTULATION_PREFIX = "/applications/api/v1"
 
 export async function createPostulation(data: CreatePostulationSchema) {
     const response = await api.post(`${POSTULATION_PREFIX}/`, data);
     return response.data;
 }
 
-export async function getPostulations(limit: number, offset: number): Promise<Page<Postulation>> {
-    const response = await api.get(`${POSTULATION_PREFIX}/`, { params: { limit, offset } });
+// An empty term lists everything: axios drops undefined params
+export async function getPostulations({ limit, offset, q, status, sort }: GetPostulationsParams): Promise<Page<Postulation>> {
+    const response = await api.get(`${POSTULATION_PREFIX}/`, { params: { limit, offset, q: q || undefined, status, sort } });
     return response.data;
 }
 
-export async function updatePostulations(data: UpdatePostulationSchema, id: string) {
+export async function getPostulationHistory(id: string): Promise<PostulationStatusChange[]> {
+    const response = await api.get(`${POSTULATION_PREFIX}/${id}/history`);
+    return response.data;
+}
+
+export async function updatePostulations({ id, data }: UpdatePostulationParams) {
     const response = await api.patch(`${POSTULATION_PREFIX}/${id}`, data);
     return response.data;
 }
@@ -24,11 +29,6 @@ export async function updatePostulations(data: UpdatePostulationSchema, id: stri
 export async function deletePostulations(id: string) {
     const response = await api.delete(`${POSTULATION_PREFIX}/${id}`);
     return response.data
-}
-
-export async function searchPostulations(term: string, limit: number, offset: number): Promise<Page<Postulation>> {
-    const response = await api.get(`${POSTULATION_PREFIX}/search/${encodeURIComponent(term)}`, { params: { limit, offset } });
-    return response.data;
 }
 
 export async function getCountOfPostulations(): Promise<Partial<Record<keyof typeof STATUS, number>>> {
