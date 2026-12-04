@@ -26,6 +26,13 @@ export const PRIORITY_OPTIONS = [
     { id: "low", label: "Baja" },
 ];
 
+export const PRIORITY_STYLES = {
+    favorite: "bg-yellow-500/15 text-yellow-800",
+    high: "bg-red-600/10 text-red-700",
+    medium: "bg-orange-500/10 text-orange-700",
+    low: "bg-neutral-500/10 text-neutral-600",
+};
+
 export const STATUS = {
     applied: "Aplicado",
     interview: "Entrevista",
@@ -40,6 +47,7 @@ export const STATUS_KEYS = Object.keys(STATUS) as (keyof typeof STATUS)[];
 export const COLUMNS = [
     "Posición",
     "Estado",
+    "Prioridad",
     "Modalidad",
     "Salario",
     "Fuente",

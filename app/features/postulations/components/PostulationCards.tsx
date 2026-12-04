@@ -3,6 +3,7 @@ import { Skeleton } from "@heroui/react";
 import { formatDate } from "@/app/features/postulations/postulations.utils";
 
 import StatusChip from "@/app/features/postulations/components/StatusChip";
+import PriorityChip from "@/app/features/postulations/components/PriorityChip";
 import CurriculumLink from "@/app/features/curriculums/components/CurriculumLink";
 import { ActionsList, OfferLink } from "@/app/features/postulations/components/PostulationTable";
 
@@ -27,7 +28,10 @@ const renderCards = ({ postulations, loading, onEdit, onDelete }: PostulationLis
                     <p className="font-medium break-words">{postulation.position}</p>
                     <p className="text-nx-muted break-words">{postulation.company}</p>
                 </div>
-                <StatusChip status={postulation.status} />
+                <div className="flex shrink-0 flex-col items-end gap-1.5">
+                    <StatusChip status={postulation.status} />
+                    <PriorityChip priority={postulation.priority} />
+                </div>
             </div>
 
             <div className="flex items-center justify-between gap-3">

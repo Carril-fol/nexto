@@ -6,6 +6,7 @@ import { COLUMNS, MODALITY_OPTIONS } from "@/app/features/postulations/postulati
 import { formatDate } from "@/app/features/postulations/postulations.utils";
 
 import StatusChip from "@/app/features/postulations/components/StatusChip";
+import PriorityChip from "@/app/features/postulations/components/PriorityChip";
 import CurriculumLink from "@/app/features/curriculums/components/CurriculumLink";
 
 import type { ActionsListProps, PostulationListProps, PostulationRowsProps } from "@/app/features/postulations/postulations.type";
@@ -82,6 +83,10 @@ const renderPostulationRows = ({ postulations, onEdit, onDelete }: PostulationRo
 
             <Table.Cell>
                 <StatusChip status={postulation.status} />
+            </Table.Cell>
+
+            <Table.Cell>
+                {postulation.priority ? <PriorityChip priority={postulation.priority} /> : "—"}
             </Table.Cell>
 
             <Table.Cell>{MODALITY_OPTIONS.find((option) => option.id === postulation.modality)?.label ?? "—"}</Table.Cell>
