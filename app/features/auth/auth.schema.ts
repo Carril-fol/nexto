@@ -6,7 +6,7 @@ export const LoginSchema = z.object({
 });
 
 // Same rules as the backend's PASSWORD_REGEX
-const PasswordSchema = z
+export const PasswordSchema = z
     .string()
     .min(8, "Usá al menos 8 caracteres.")
     .max(128, "Usá como máximo 128 caracteres.")

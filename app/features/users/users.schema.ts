@@ -1,5 +1,7 @@
 import * as z from "zod";
 
+import { PasswordSchema } from "@/app/features/auth/auth.schema";
+
 // Same limits as the backend
 export const ProfileSchema = z.object({
     first_name: z.string().trim().min(1, "Ingresá tu nombre.").max(100, "Usá como máximo 100 caracteres."),
@@ -7,3 +9,14 @@ export const ProfileSchema = z.object({
 });
 
 export type ProfileInput = z.infer<typeof ProfileSchema>;
+
+export const ChangePasswordSchema = z.object({
+    current_password: z.string().min(1, "Ingresá tu contraseña actual."),
+    new_password: PasswordSchema,
+    confirm_password: z.string(),
+}).refine((data) => data.new_password === data.confirm_password, {
+    message: "Las contraseñas no coinciden.",
+    path: ["confirm_password"],
+});
+
+export type ChangePasswordInput = z.infer<typeof ChangePasswordSchema>;
