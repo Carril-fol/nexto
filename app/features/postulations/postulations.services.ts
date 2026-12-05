@@ -11,8 +11,8 @@ export async function createPostulation(data: CreatePostulationSchema) {
 }
 
 // An empty term lists everything: axios drops undefined params
-export async function getPostulations({ limit, offset, q, status, sort }: GetPostulationsParams): Promise<Page<Postulation>> {
-    const response = await api.get(`${POSTULATION_PREFIX}/`, { params: { limit, offset, q: q || undefined, status, sort } });
+export async function getPostulations({ limit, offset, q, status, priority, sort }: GetPostulationsParams): Promise<Page<Postulation>> {
+    const response = await api.get(`${POSTULATION_PREFIX}/`, { params: { limit, offset, q: q || undefined, status, priority, sort } });
     return response.data;
 }
 

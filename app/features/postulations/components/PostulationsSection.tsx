@@ -28,6 +28,8 @@ export default function PostulationsSection() {
         search,
         status,
         changeStatus,
+        priority,
+        changePriority,
         sort,
         changeSort,
         setPage,
@@ -40,6 +42,8 @@ export default function PostulationsSection() {
                 search={search}
                 status={status}
                 onStatusChange={changeStatus}
+                priority={priority}
+                onPriorityChange={changePriority}
                 sort={sort}
                 onSortChange={changeSort}
                 loadPostulations={loadPostulations}

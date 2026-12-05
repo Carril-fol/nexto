@@ -15,6 +15,10 @@ export type PostulationSort = (typeof SORT_OPTIONS)[number]["id"];
 
 export type StatusFilter = PostulationStatus | typeof ALL_STATUS;
 
+export type PostulationPriority = NonNullable<Postulation["priority"]>;
+
+export type PriorityFilter = PostulationPriority | typeof ALL_STATUS;
+
 // Services
 
 export type GetPostulationsParams = {
@@ -22,6 +26,7 @@ export type GetPostulationsParams = {
     offset: number;
     q?: string;
     status?: PostulationStatus;
+    priority?: PostulationPriority;
     sort?: PostulationSort;
 };
 
@@ -76,6 +81,8 @@ export type PostulationsHeaderProps = {
     search: (term: string) => void;
     status: StatusFilter;
     onStatusChange: (status: StatusFilter) => void;
+    priority: PriorityFilter;
+    onPriorityChange: (priority: PriorityFilter) => void;
     sort: PostulationSort;
     onSortChange: (sort: PostulationSort) => void;
     loadPostulations: () => void;

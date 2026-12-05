@@ -1,14 +1,14 @@
 import { Button, Input } from "@heroui/react";
 import { RefreshCw, Search } from "lucide-react";
 
-import { SORT_OPTIONS, STATUS_FILTER_OPTIONS } from "@/app/features/postulations/postulations.constants";
+import { PRIORITY_FILTER_OPTIONS, SORT_OPTIONS, STATUS_FILTER_OPTIONS } from "@/app/features/postulations/postulations.constants";
 
 import CreateFormPostulation from "@/app/features/postulations/components/forms/CreateFormPostulation";
 
 import FilterSelect from "@/app/components/FilterSelect";
-import type { PostulationSort, PostulationsHeaderProps, StatusFilter } from "@/app/features/postulations/postulations.type";
+import type { PostulationSort, PostulationsHeaderProps, PriorityFilter, StatusFilter } from "@/app/features/postulations/postulations.type";
 
-export default function PostulationsHeader({ loading, search, status, onStatusChange, sort, onSortChange, loadPostulations }: PostulationsHeaderProps) {
+export default function PostulationsHeader({ loading, search, status, onStatusChange, priority, onPriorityChange, sort, onSortChange, loadPostulations }: PostulationsHeaderProps) {
     return (
         <header className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
             <div className="flex flex-col gap-1">
@@ -23,6 +23,13 @@ export default function PostulationsHeader({ loading, search, status, onStatusCh
                     value={status}
                     options={STATUS_FILTER_OPTIONS as { id: StatusFilter; label: string }[]}
                     onChange={onStatusChange}
+                />
+
+                <FilterSelect<PriorityFilter>
+                    label="Filtrar por prioridad"
+                    value={priority}
+                    options={PRIORITY_FILTER_OPTIONS as { id: PriorityFilter; label: string }[]}
+                    onChange={onPriorityChange}
                 />
 
                 <FilterSelect<PostulationSort>

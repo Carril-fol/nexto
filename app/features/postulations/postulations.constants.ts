@@ -68,12 +68,18 @@ export const ALL_STATUS = "all";
 
 export const STATUS_FILTER_OPTIONS = [{ id: ALL_STATUS, label: "Todos los estados" }, ...STATUS_OPTIONS];
 
+export const PRIORITY_FILTER_OPTIONS = [
+    { id: ALL_STATUS, label: "Todas las prioridades" },
+    ...PRIORITY_OPTIONS.filter((option) => option.id !== NO_PRIORITY),
+];
+
 export const SORT_OPTIONS = [
     { id: "newest", label: "Más recientes" },
     { id: "oldest", label: "Más antiguas" },
     { id: "updated", label: "Última actualización" },
     { id: "company", label: "Empresa (A-Z)" },
     { id: "status", label: "Estado" },
+    { id: "priority", label: "Prioridad" },
 ] as const;
 
 export const STATUS_STYLES = {
