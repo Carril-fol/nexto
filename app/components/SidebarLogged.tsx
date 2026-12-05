@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { Button, Dropdown, Label } from '@heroui/react';
-import { Briefcase, CalendarClock, FileText, Settings } from 'lucide-react';
+import { BarChart3, Briefcase, CalendarClock, FileText, Settings } from 'lucide-react';
 import Logo from '@/app/components/Logo';
 import { useLogout } from '@/app/features/auth/hooks/useLogout';
 import { displayName, initials, useMe } from '@/app/features/users/hooks/useMe';
@@ -100,6 +100,13 @@ export default function SidebarLogged() {
                         >
                             <CalendarClock className="h-5 w-5 text-gray-500" />
                             Entrevistas
+                        </Link>
+                        <Link
+                            href="/dashboard/stats"
+                            className="flex items-center gap-3 px-3 py-2 rounded-md hover:bg-gray-100"
+                        >
+                            <BarChart3 className="h-5 w-5 text-gray-500" />
+                            Estadísticas
                         </Link>
                     </nav>
                 </div>

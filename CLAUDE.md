@@ -16,8 +16,8 @@ Los imports usan el alias `@/` desde la raíz del repo (`@/app/...`).
 - `app/layout.tsx`: layout raíz (fuentes, `Providers`, `Footer`)
 - `app/providers.tsx`: providers de cliente (`MotionConfig`, `ToastProvider` de HeroUI)
 - `app/(public)/`: páginas sin sesión: landing (`page.tsx`), `auth/login`, `auth/register`, `auth/forgot-password`, `auth/google/callback`, `verify-email`, `reset-password`
-- `app/(logged)/`: páginas con sesión, con `layout.tsx` compartido (sidebar): `dashboard` (postulaciones), `dashboard/curriculums`, `dashboard/interviews` y `configurations`
-- `app/features/<feature>/`: `auth`, `users`, `postulations`, `curriculums`, `interviews`, `landing`
+- `app/(logged)/`: páginas con sesión, con `layout.tsx` compartido (sidebar): `dashboard` (postulaciones), `dashboard/curriculums`, `dashboard/interviews`, `dashboard/stats` y `configurations`
+- `app/features/<feature>/`: `auth`, `users`, `postulations`, `curriculums`, `interviews`, `stats`, `landing`
 - `app/components/`: componentes compartidos entre features (`SidebarLogged`, `NavbarUnlogged`, `FormTextField`, `FormSelectField`, `FilterSelect`, `Logo`, `Footer`)
 - `app/lib/api.ts`: instancia de axios (`baseURL`, `withCredentials`), interceptor de 401 y tipo `Page<T>`
 - `proxy.ts`: protección de rutas por cookie (en Next 16 reemplaza a `middleware.ts`)
@@ -37,9 +37,9 @@ Flujo: page → component → hook → services → `api`. Solo los services hab
 Las pages solo arman títulos y secciones (el sidebar, el centrado, los márgenes y el ancho máximo los pone `(logged)/layout.tsx`) y componen componentes de features.
 
 ## API y datos
-- URL base: `NEXT_PUBLIC_API_URL` (fallback `http://0.0.0.0:8000`). Cada service define su prefijo (`/auth/api/v1`, `/users/api/v1`, `/applications/api/v1`, `/curriculums/api/v1`, `/interviews/api/v1`).
+- URL base: `NEXT_PUBLIC_API_URL` (fallback `http://0.0.0.0:8000`). Cada service define su prefijo (`/auth/api/v1`, `/users/api/v1`, `/applications/api/v1`, `/curriculums/api/v1`, `/interviews/api/v1`, `/stats/api/v1`).
 - En el front las postulaciones se llaman `postulations`; en el backend son `applications`.
-- Lecturas con SWR y claves fijas compartidas: `"me"` (`useMe`), `"curriculums"`, `"postulations-count"`, `["postulations", term, status, priority, sort, page]`, `["postulation-history", id]`, `["interviews", applicationId]`, `"interviews"` (todas, separadas en próximas y anteriores). `revalidateOnFocus: false` está puesto global en `providers.tsx` (`SWRConfig`). Tras una mutación, `mutate()` de esa clave.
+- Lecturas con SWR y claves fijas compartidas: `"me"` (`useMe`), `"curriculums"`, `"postulations-count"`, `["postulations", term, status, priority, sort, page]`, `["postulation-history", id]`, `["interviews", applicationId]`, `"interviews"` (todas, separadas en próximas y anteriores), `"stats"`. `revalidateOnFocus: false` está puesto global en `providers.tsx` (`SWRConfig`). Tras una mutación, `mutate()` de esa clave.
 - Los errores del backend llegan como `detail` (string, p. ej. `LOGIN_BAD_CREDENTIALS`, o `{ code, reason }`). Se traducen a mensajes en el service; los hooks los muestran con `form.setError("root", ...)` o un estado de error.
 - Las validaciones de zod copian los límites del backend (largos, reglas de contraseña) para responder antes; el backend sigue siendo la fuente de verdad.
 
