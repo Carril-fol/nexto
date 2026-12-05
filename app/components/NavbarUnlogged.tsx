@@ -30,7 +30,7 @@ export default function NavbarUnlogged() {
     const [isOpen, setIsOpen] = useState(false);
 
     return (
-        <nav className="bg-white text-gray-800 shadow-lg sticky top-0 z-50">
+        <nav className="bg-nx-surface text-nx-text shadow-lg sticky top-0 z-50 dark:border-b dark:border-nx-line">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div className="flex items-center justify-between h-16">
 
@@ -43,13 +43,13 @@ export default function NavbarUnlogged() {
 
                     {/* Enlaces de navegación para Escritorio */}
                     <div className="hidden md:flex space-x-8">
-                        {renderNavItem(navItems, "text-black font-bold transition delay-100 ease-in-out hover:text-gray-600")}
+                        {renderNavItem(navItems, "text-nx-text font-bold transition delay-100 ease-in-out hover:text-nx-muted")}
                     </div>
 
                     {/* Botón de Acción Principal (Escritorio) */}
                     <div className="hidden md:flex items-center gap-4">
                         <Link href="/auth/login">
-                            <Button className="w-full bg-transparent border border-violet-800 hover:bg-violet-800 text-violet-800 hover:text-white px-4 py-2 rounded-md cursor-pointer transition-colors">
+                            <Button className="w-full bg-transparent border border-violet-800 dark:border-violet-400 hover:bg-violet-800 text-violet-800 dark:text-violet-300 hover:text-white px-4 py-2 rounded-md cursor-pointer transition-colors">
                                 Iniciar Sesión
                             </Button>
                         </Link>
@@ -67,7 +67,7 @@ export default function NavbarUnlogged() {
                         <button
                             onClick={() => setIsOpen(!isOpen)}
                             type="button"
-                            className="inline-flex items-center justify-center p-2 rounded-md text-gray-600 hover:text-black hover:bg-gray-100"
+                            className="inline-flex items-center justify-center p-2 rounded-md text-nx-muted hover:text-nx-text hover:bg-nx-hover"
                             aria-controls="mobile-menu"
                             aria-expanded={isOpen}
                         >
@@ -88,13 +88,13 @@ export default function NavbarUnlogged() {
             </div>
 
             {/* Menú Desplegable Móvil */}
-            <div className={`${isOpen ? 'block' : 'hidden'} md:hidden bg-white border-t border-gray-100`} id="mobile-menu">
+            <div className={`${isOpen ? 'block' : 'hidden'} md:hidden bg-nx-surface border-t border-nx-line`} id="mobile-menu">
                 <div className="px-2 pt-2 pb-3 space-y-1 sm:px-3 text-center">
-                    {renderNavItem(navItems, "block px-3 py-2 rounded-md text-base font-medium text-black hover:bg-gray-100")}
+                    {renderNavItem(navItems, "block px-3 py-2 rounded-md text-base font-medium text-nx-text hover:bg-nx-hover")}
 
                     <div className="flex flex-col gap-2 px-3 pt-4 pb-2">
                         <Link href="/auth/login">
-                            <Button className="w-full bg-transparent border border-violet-800 hover:bg-violet-800 text-violet-800 hover:text-white px-4 py-2 rounded-md cursor-pointer transition-colors">
+                            <Button className="w-full bg-transparent border border-violet-800 dark:border-violet-400 hover:bg-violet-800 text-violet-800 dark:text-violet-300 hover:text-white px-4 py-2 rounded-md cursor-pointer transition-colors">
                                 Iniciar Sesión
                             </Button>
                         </Link>

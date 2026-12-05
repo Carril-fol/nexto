@@ -28,7 +28,7 @@ export default function PostulationFields({ control, file, onFileChange }: Postu
                 <FormSelectField control={control} name="curriculum_id" label="Curriculum (opcional)" options={curriculumOptions} />
             )}
             <div className="flex flex-col gap-1.5">
-                {!file && <span className="text-[13px] text-gray-500">o subí uno nuevo</span>}
+                {!file && <span className="text-[13px] text-nx-muted">o subí uno nuevo</span>}
                 {file && <span className="field-label">Curriculum</span>}
                 <CurriculumDropzone
                     file={file}

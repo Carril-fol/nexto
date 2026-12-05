@@ -13,21 +13,21 @@ export default function Page() {
             <main className="auth-shell">
                 <div className="auth-card">
                     <h1 className="auth-title">Iniciá sesión</h1>
-                    <p className="mt-1.5 text-sm text-gray-500">Entrá para ver proyectos para participar y las tareas.</p>
+                    <p className="mt-1.5 text-sm text-nx-muted">Entrá para ver proyectos para participar y las tareas.</p>
 
                     <div className="mt-8">
                         <LoginForm />
                     </div>
 
-                    <div className="my-6 flex items-center gap-3 text-xs text-gray-400">
-                        <span className="h-px flex-1 bg-gray-200" />
+                    <div className="my-6 flex items-center gap-3 text-xs text-nx-muted">
+                        <span className="h-px flex-1 bg-nx-line" />
                         o
-                        <span className="h-px flex-1 bg-gray-200" />
+                        <span className="h-px flex-1 bg-nx-line" />
                     </div>
 
                     <GoogleLoginButton />
 
-                    <p className="mt-6 text-sm text-gray-500">
+                    <p className="mt-6 text-sm text-nx-muted">
                         ¿No tenés cuenta?{" "}
                         <Link href="/auth/register" className="nx-link">
                             Creá una

@@ -28,7 +28,7 @@ const item: Variants = {
 
 export default function FunctionsSection() {
     return (
-        <section className="section-wrapper bg-gray-100">
+        <section className="section-wrapper bg-nx-subtle">
             <motion.div
                 variants={container}
                 initial="hidden"
@@ -46,7 +46,7 @@ export default function FunctionsSection() {
 
                     <motion.p
                         variants={item}
-                        className="text-lg text-gray-600 sm:text-xl"
+                        className="text-lg text-nx-muted sm:text-xl"
                     >
                         Tres pasos para dejar de perder el hilo de tus
                         búsquedas laborales.
@@ -60,12 +60,12 @@ export default function FunctionsSection() {
                             variants={item}
                             className="flex flex-col gap-3 border-t-2 border-violet-700 pt-5"
                         >
-                            <span className="font-heading text-4xl font-bold text-violet-700">
+                            <span className="font-heading text-4xl font-bold text-violet-700 dark:text-violet-400">
                                 {step.number}
                             </span>
                             <h3 className="text-xl font-bold">{step.title}</h3>
-                            <p className="font-medium text-gray-700">{step.description}</p>
-                            <p className="text-gray-600">{step.content}</p>
+                            <p className="font-medium text-nx-muted">{step.description}</p>
+                            <p className="text-nx-muted">{step.content}</p>
                         </motion.li>
                     ))}
                 </ol>

@@ -12,7 +12,7 @@ export default function PostulationsHeader({ loading, search, status, onStatusCh
     return (
         <header className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
             <div className="flex flex-col gap-1">
-                <span className="text-xs font-medium uppercase tracking-widest text-violet-700">Seguimiento</span>
+                <span className="text-xs font-medium uppercase tracking-widest text-violet-700 dark:text-violet-400">Seguimiento</span>
                 <h2 className="text-xl font-semibold">Mis postulaciones</h2>
                 <p className="text-sm text-nx-muted">Organizá y seguí el progreso de tus oportunidades.</p>
             </div>
@@ -54,7 +54,7 @@ export default function PostulationsHeader({ loading, search, status, onStatusCh
                     isIconOnly
                     aria-label="Refrescar postulaciones"
                     variant="secondary"
-                    className="bg-white text-black border rounded-md hover:bg-gray-200 transition duration-120 ease-out"
+                    className="bg-nx-surface text-nx-text border rounded-md hover:bg-nx-hover transition duration-120 ease-out"
                     isDisabled={loading}
                     onPress={loadPostulations}
                 >

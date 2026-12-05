@@ -27,10 +27,10 @@ export const PRIORITY_OPTIONS = [
 ];
 
 export const PRIORITY_STYLES = {
-    favorite: "bg-yellow-500/15 text-yellow-800",
-    high: "bg-red-600/10 text-red-700",
-    medium: "bg-orange-500/10 text-orange-700",
-    low: "bg-neutral-500/10 text-neutral-600",
+    favorite: "bg-yellow-500/15 text-yellow-800 dark:text-yellow-300",
+    high: "bg-red-600/10 text-red-700 dark:text-red-400",
+    medium: "bg-orange-500/10 text-orange-700 dark:text-orange-400",
+    low: "bg-neutral-500/10 text-neutral-600 dark:text-neutral-300",
 };
 
 export const STATUS = {
@@ -83,10 +83,10 @@ export const SORT_OPTIONS = [
 ] as const;
 
 export const STATUS_STYLES = {
-    applied: { chip: "bg-blue-600/10", text: "text-blue-700", dot: "bg-blue-600" },
-    interview: { chip: "bg-amber-600/10", text: "text-amber-700", dot: "bg-amber-600" },
-    offer: { chip: "bg-green-600/10", text: "text-green-700", dot: "bg-green-600" },
-    rejected: { chip: "bg-red-600/10", text: "text-red-700", dot: "bg-red-600" },
-    withdrawn: { chip: "bg-neutral-500/10", text: "text-neutral-600", dot: "bg-neutral-500" },
-    deleted: { chip: "bg-neutral-400/10", text: "text-neutral-500", dot: "bg-neutral-400" },
+    applied: { chip: "bg-blue-600/10", text: "text-blue-700 dark:text-blue-400", dot: "bg-blue-600" },
+    interview: { chip: "bg-amber-600/10", text: "text-amber-700 dark:text-amber-400", dot: "bg-amber-600" },
+    offer: { chip: "bg-green-600/10", text: "text-green-700 dark:text-green-400", dot: "bg-green-600" },
+    rejected: { chip: "bg-red-600/10", text: "text-red-700 dark:text-red-400", dot: "bg-red-600" },
+    withdrawn: { chip: "bg-neutral-500/10", text: "text-neutral-600 dark:text-neutral-300", dot: "bg-neutral-500" },
+    deleted: { chip: "bg-neutral-400/10", text: "text-neutral-500 dark:text-neutral-400", dot: "bg-neutral-400" },
 };

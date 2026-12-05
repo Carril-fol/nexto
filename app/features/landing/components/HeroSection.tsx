@@ -49,7 +49,7 @@ export default function HeroSection() {
 
                     <motion.p
                         variants={item}
-                        className="max-w-xl text-lg text-gray-600 sm:text-xl"
+                        className="max-w-xl text-lg text-nx-muted sm:text-xl"
                     >
                         Registrá cada oferta a la que aplicás y seguí su
                         estado hasta la respuesta final. Sin planillas,

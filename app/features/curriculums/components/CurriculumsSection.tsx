@@ -9,7 +9,7 @@ import { formatDate } from "@/app/features/postulations/postulations.utils";
 import UploadCurriculumForm from "@/app/features/curriculums/components/UploadCurriculumForm";
 import DeleteCurriculumForm from "@/app/features/curriculums/components/DeleteCurriculumForm";
 
-const actionClass = "bg-white text-black border rounded-md hover:bg-gray-200 transition duration-120 ease-out";
+const actionClass = "bg-nx-surface text-nx-text border rounded-md hover:bg-nx-hover transition duration-120 ease-out";
 
 export default function CurriculumsSection() {
     const { curriculums, loading, error, reload, download, deleting, setDeleting } = useCurriculums();
@@ -35,7 +35,7 @@ export default function CurriculumsSection() {
                 ) : (
                     curriculums.map((curriculum) => (
                         <li key={curriculum.id} className="flex items-center gap-4 rounded-xl border border-nx-line bg-nx-surface p-5 text-sm">
-                            <FileText className="size-6 shrink-0 text-violet-700" aria-hidden="true" />
+                            <FileText className="size-6 shrink-0 text-violet-700 dark:text-violet-400" aria-hidden="true" />
 
                             <div className="min-w-0 flex-1">
                                 <p className="truncate font-medium">{curriculum.name}</p>

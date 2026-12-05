@@ -7,7 +7,37 @@
     --color-nx-text: #111111;
     --color-nx-muted: #6b6b6b;
     --color-nx-line: #e6e6e6;
+    --color-nx-subtle: #f9fafb;
+    --color-nx-hover: #f3f4f6;
 }
+
+/* Same tokens in dark, on Tailwind's blue-tinted grays: page gray-900, cards gray-800, borders gray-700 */
+.dark {
+    --color-nx-bg: #111827;
+    --color-nx-surface: #1f2937;
+    --color-nx-text: #f3f4f6;
+    --color-nx-muted: #9ca3af;
+    --color-nx-line: #374151;
+    --color-nx-subtle: #18212f;
+    --color-nx-hover: #2a3545;
+
+    /* HeroUI's own dark theme is a neutral near-black: point it at the same palette */
+    --background: var(--color-nx-bg);
+    --surface: var(--color-nx-surface);
+    --surface-secondary: #2a3545;
+    --surface-tertiary: #374151;
+    --overlay: var(--color-nx-surface);
+    --default: #374151;
+    --border: var(--color-nx-line);
+    --separator: var(--color-nx-line);
+    --muted: var(--color-nx-muted);
+    /* Fields sit on cards: darker than the card so they read as inputs */
+    --field-background: var(--color-nx-bg);
+    --field-border: var(--color-nx-line);
+}
+
+/* Only the .dark class: HeroUI's variant also follows the OS, which would ignore a "light" choice */
+@custom-variant dark (&:where(.dark, .dark *));
 
 @theme inline {
     --font-sans: var(--font-geist-sans);
@@ -26,23 +56,23 @@
 
 /* Shared design pieces. @utility keeps them in the utilities layer, so a component can extend or override them inline */
 @utility alert-success {
-    @apply rounded-md border border-green-200 bg-green-50 px-3 py-2 text-[13px] text-green-700;
+    @apply rounded-md border border-green-200 dark:border-green-900 bg-green-50 dark:bg-green-950/40 px-3 py-2 text-[13px] text-green-700 dark:text-green-400;
 }
 
 @utility alert-error {
-    @apply rounded-md border border-red-200 bg-red-50 px-3 py-2 text-[13px] text-red-700;
+    @apply rounded-md border border-red-200 dark:border-red-900 bg-red-50 dark:bg-red-950/40 px-3 py-2 text-[13px] text-red-700 dark:text-red-400;
 }
 
 @utility auth-shell {
-    @apply flex min-h-[calc(100dvh-3.5rem)] items-center justify-center bg-gray-50 px-5 py-12;
+    @apply flex min-h-[calc(100dvh-3.5rem)] items-center justify-center bg-nx-subtle px-5 py-12;
 }
 
 @utility auth-card {
-    @apply w-full max-w-md rounded-xl bg-white p-8;
+    @apply w-full max-w-md rounded-xl bg-nx-surface p-8 dark:border dark:border-nx-line;
 }
 
 @utility auth-title {
-    @apply text-2xl font-semibold tracking-tight text-gray-900;
+    @apply text-2xl font-semibold tracking-tight text-nx-text;
 }
 
 @utility page-title {
@@ -50,15 +80,15 @@
 }
 
 @utility field-label {
-    @apply text-[13px] font-medium text-gray-900;
+    @apply text-[13px] font-medium text-nx-text;
 }
 
 @utility nx-link {
-    @apply font-medium text-violet-700 underline-offset-2 hover:underline;
+    @apply font-medium text-violet-700 dark:text-violet-400 underline-offset-2 hover:underline;
 }
 
 @utility btn-cancel {
-    @apply bg-white border border-black text-black rounded-md;
+    @apply bg-nx-surface border border-nx-text text-nx-text rounded-md;
 }
 
 @utility btn-danger {

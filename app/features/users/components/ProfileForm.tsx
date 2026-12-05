@@ -9,7 +9,7 @@ export default function ProfileForm() {
     const { form, onSubmit, email, loading, loadError } = useProfileForm();
     const { control, formState: { errors, isSubmitting, isSubmitSuccessful, isDirty } } = form;
 
-    if (loadError) return <p role="alert" className="text-sm text-red-700">{loadError}</p>;
+    if (loadError) return <p role="alert" className="text-sm text-red-700 dark:text-red-400">{loadError}</p>;
     if (loading) return <p className="text-sm text-nx-muted">Cargando tus datos…</p>;
 
     return (

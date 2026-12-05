@@ -10,7 +10,7 @@ const shortDate = (isoDate: string) => isoDate.split("-").reverse().slice(0, 2).
 
 function Metric({ label, value, hint }: { label: string; value: string | undefined; hint: string }) {
     return (
-        <Card className="flex flex-col gap-2 rounded-xl border border-nx-line bg-white p-6 shadow-none">
+        <Card className="flex flex-col gap-2 rounded-xl border border-nx-line bg-nx-surface p-6 shadow-none">
             <span className="text-xs text-nx-muted">{label}</span>
             {value === undefined ? <Skeleton className="h-8 w-16 rounded" /> : <span className="text-2xl tabular-nums">{value}</span>}
             <span className="text-xs text-nx-muted">{hint}</span>
@@ -42,7 +42,7 @@ export default function StatsSection() {
 
             <section className="flex flex-col gap-4">
                 <h2 className="text-lg font-semibold">Postulaciones por semana</h2>
-                <div className="rounded-xl border border-nx-line bg-white p-6">
+                <div className="rounded-xl border border-nx-line bg-nx-surface p-6">
                     {!stats ? (
                         <Skeleton className="h-40 w-full rounded" />
                     ) : (

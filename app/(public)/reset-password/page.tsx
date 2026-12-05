@@ -11,7 +11,7 @@ export default function Page() {
             <main className="auth-shell">
                 <div className="auth-card">
                     <h1 className="auth-title">Creá una contraseña nueva</h1>
-                    <p className="mt-1.5 text-sm text-gray-500">Elegí la contraseña que vas a usar para iniciar sesión.</p>
+                    <p className="mt-1.5 text-sm text-nx-muted">Elegí la contraseña que vas a usar para iniciar sesión.</p>
 
                     <div className="mt-8">
                         <ResetPasswordForm />

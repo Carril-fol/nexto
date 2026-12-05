@@ -26,7 +26,7 @@ export default function DeleteAccountForm({ onClose }: Props) {
                             <p className="text-sm">
                                 ¿Estás seguro que querés eliminar tu cuenta?
                             </p>
-                            <p className="text-sm text-gray-500">
+                            <p className="text-sm text-nx-muted">
                                 Se van a borrar <strong>todas tus postulaciones y curriculums</strong>. Esta acción no se puede deshacer.
                             </p>
                         </Modal.Body>

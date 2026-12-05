@@ -27,7 +27,7 @@ export default function Page() {
             className="flex flex-col gap-12"
         >
             <div className="flex flex-col gap-1">
-                <motion.span variants={item} className="text-sm font-medium text-violet-700">
+                <motion.span variants={item} className="text-sm font-medium text-violet-700 dark:text-violet-400">
                     Panel de control
                 </motion.span>
                 <motion.h1

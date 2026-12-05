@@ -29,7 +29,7 @@ const item: Variants = {
 
 export default function QuestionsSection() {
     return (
-        <section id="questions" className="section-wrapper bg-white px-4 py-24">
+        <section id="questions" className="section-wrapper bg-nx-surface px-4 py-24">
             <motion.div
                 variants={container}
                 initial="hidden"
@@ -47,18 +47,18 @@ export default function QuestionsSection() {
 
                     <motion.p
                         variants={item}
-                        className="text-lg text-gray-600 sm:text-xl"
+                        className="text-lg text-nx-muted sm:text-xl"
                     >
                         Lo que suelen preguntar antes de empezar.
                     </motion.p>
 
-                    <motion.p variants={item} className="text-sm text-gray-500">
+                    <motion.p variants={item} className="text-sm text-nx-muted">
                         ¿Te quedó otra duda?{" "}
                         <a
                             href={`${REPOSITORY_URL}/issues`}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="font-semibold text-violet-700 underline underline-offset-4 hover:text-violet-800"
+                            className="font-semibold text-violet-700 dark:text-violet-400 underline underline-offset-4 hover:text-violet-800 dark:hover:text-violet-300"
                         >
                             Abrí un issue en GitHub
                         </a>
@@ -76,7 +76,7 @@ export default function QuestionsSection() {
                                     </Accordion.Trigger>
                                 </Accordion.Heading>
                                 <Accordion.Panel>
-                                    <Accordion.Body className="text-gray-500">
+                                    <Accordion.Body className="text-nx-muted">
                                         {answer}
                                     </Accordion.Body>
                                 </Accordion.Panel>

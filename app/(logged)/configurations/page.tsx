@@ -6,6 +6,7 @@ import { Button } from "@heroui/react";
 import ChangePasswordForm from "@/app/features/users/components/ChangePasswordForm";
 import DeleteAccountForm from "@/app/features/users/components/DeleteAccountForm";
 import ProfileForm from "@/app/features/users/components/ProfileForm";
+import ThemeSwitch from "@/app/features/users/components/ThemeSwitch";
 
 export default function Page() {
     const [isDeletingAccount, setIsDeletingAccount] = useState(false);
@@ -18,12 +19,12 @@ export default function Page() {
                     <p className="text-sm text-nx-muted">Administrá los datos de tu cuenta.</p>
                 </div>
 
-                <section className="flex flex-col gap-4 rounded-xl bg-white p-6">
+                <section className="flex flex-col gap-4 rounded-xl bg-nx-surface p-6 dark:border dark:border-nx-line">
                     <h2 className="text-lg font-semibold">Datos personales</h2>
                     <ProfileForm />
                 </section>
 
-                <section className="flex flex-col gap-4 rounded-xl bg-white p-6">
+                <section className="flex flex-col gap-4 rounded-xl bg-nx-surface p-6 dark:border dark:border-nx-line">
                     <div className="flex flex-col gap-1">
                         <h2 className="text-lg font-semibold">Contraseña</h2>
                         <p className="text-sm text-nx-muted">
@@ -33,8 +34,16 @@ export default function Page() {
                     <ChangePasswordForm />
                 </section>
 
-                <section className="flex flex-col gap-3 rounded-xl border border-red-200 bg-white p-6">
-                    <h2 className="text-lg font-semibold text-red-700">Eliminar cuenta</h2>
+                <section className="flex flex-col gap-4 rounded-xl bg-nx-surface p-6 dark:border dark:border-nx-line">
+                    <div className="flex flex-col gap-1">
+                        <h2 className="text-lg font-semibold">Apariencia</h2>
+                        <p className="text-sm text-nx-muted">Se guarda en este navegador.</p>
+                    </div>
+                    <ThemeSwitch />
+                </section>
+
+                <section className="flex flex-col gap-3 rounded-xl border border-red-200 dark:border-red-900 bg-nx-surface p-6">
+                    <h2 className="text-lg font-semibold text-red-700 dark:text-red-400">Eliminar cuenta</h2>
                     <p className="text-sm text-nx-muted">
                         Se borran tu cuenta, tus postulaciones y tus curriculums. No se puede deshacer.
                     </p>

@@ -22,17 +22,17 @@ export default function Page() {
     }, [router]);
 
     return (
-        <main className="flex min-h-dvh items-center justify-center bg-gray-50 px-5">
+        <main className="flex min-h-dvh items-center justify-center bg-nx-subtle px-5">
             <div className="auth-card text-center">
                 {error ? (
                     <>
-                        <p role="alert" className="text-sm text-red-700">{error}</p>
+                        <p role="alert" className="text-sm text-red-700 dark:text-red-400">{error}</p>
                         <Link href="/auth/login" className="nx-link mt-4 inline-block text-sm">
                             Volver al login
                         </Link>
                     </>
                 ) : (
-                    <p className="text-sm text-gray-500">Iniciando sesión con Google…</p>
+                    <p className="text-sm text-nx-muted">Iniciando sesión con Google…</p>
                 )}
             </div>
         </main>

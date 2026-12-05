@@ -40,7 +40,7 @@ export default function DeleteCurriculumForm({ curriculum, onDeleted, onClose }:
                             <p className="text-sm">
                                 ¿Estás seguro que querés eliminar <strong>{curriculum.name}</strong>?
                             </p>
-                            <p className="text-sm text-gray-500">
+                            <p className="text-sm text-nx-muted">
                                 El archivo se borra definitivamente y no se puede recuperar.
                             </p>
                         </Modal.Body>

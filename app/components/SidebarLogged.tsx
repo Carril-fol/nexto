@@ -38,10 +38,10 @@ export default function SidebarLogged() {
     return (
         <>
             {/* Botón hamburguesa (Móvil) */}
-            <div className="md:hidden flex items-center h-16 px-4 bg-white shadow-lg sticky top-0 z-50">
+            <div className="md:hidden flex items-center h-16 px-4 bg-nx-surface shadow-lg sticky top-0 z-50 dark:border-b dark:border-nx-line">
                 <Button
                     aria-label="Abrir menú principal"
-                    className="bg-transparent text-black p-2 rounded-md min-w-0"
+                    className="bg-transparent text-nx-text p-2 rounded-md min-w-0"
                     onPress={() => setIsOpen(true)}
                 >
                     <svg className="block h-6 w-6" fill="none" viewBox="0 0 24 24" strokeWidth="1.5" stroke="currentColor">
@@ -64,7 +64,7 @@ export default function SidebarLogged() {
             {/* Sidebar */}
             <aside
                 className={`
-                    fixed md:sticky top-0 left-0 h-screen w-64 bg-white text-gray-800 shadow-lg z-50
+                    fixed md:sticky top-0 left-0 h-screen w-64 bg-nx-surface text-nx-text shadow-lg z-50 dark:border-r dark:border-nx-line
                     flex flex-col justify-between
                     transform transition-transform duration-200 ease-in-out
                     ${isOpen ? 'translate-x-0' : '-translate-x-full'} md:translate-x-0
@@ -72,7 +72,7 @@ export default function SidebarLogged() {
             >
                 <div>
                     {/* Logo */}
-                    <div className="flex items-center h-16 px-6 border-b border-gray-100">
+                    <div className="flex items-center h-16 px-6 border-b border-nx-line">
                         <Link href="/dashboard">
                             <Logo />
                         </Link>
@@ -82,43 +82,43 @@ export default function SidebarLogged() {
                     <nav className="flex flex-col gap-1 px-3 py-4">
                         <Link
                             href="/dashboard"
-                            className="flex items-center gap-3 px-3 py-2 rounded-md hover:bg-gray-100"
+                            className="flex items-center gap-3 px-3 py-2 rounded-md hover:bg-nx-hover"
                         >
-                            <Briefcase className="h-5 w-5 text-gray-500" />
+                            <Briefcase className="h-5 w-5 text-nx-muted" />
                             Postulaciones
                         </Link>
                         <Link
                             href="/dashboard/curriculums"
-                            className="flex items-center gap-3 px-3 py-2 rounded-md hover:bg-gray-100"
+                            className="flex items-center gap-3 px-3 py-2 rounded-md hover:bg-nx-hover"
                         >
-                            <FileText className="h-5 w-5 text-gray-500" />
+                            <FileText className="h-5 w-5 text-nx-muted" />
                             Curriculums
                         </Link>
                         <Link
                             href="/dashboard/interviews"
-                            className="flex items-center gap-3 px-3 py-2 rounded-md hover:bg-gray-100"
+                            className="flex items-center gap-3 px-3 py-2 rounded-md hover:bg-nx-hover"
                         >
-                            <CalendarClock className="h-5 w-5 text-gray-500" />
+                            <CalendarClock className="h-5 w-5 text-nx-muted" />
                             Entrevistas
                         </Link>
                         <Link
                             href="/dashboard/stats"
-                            className="flex items-center gap-3 px-3 py-2 rounded-md hover:bg-gray-100"
+                            className="flex items-center gap-3 px-3 py-2 rounded-md hover:bg-nx-hover"
                         >
-                            <BarChart3 className="h-5 w-5 text-gray-500" />
+                            <BarChart3 className="h-5 w-5 text-nx-muted" />
                             Estadísticas
                         </Link>
                     </nav>
                 </div>
 
                 {/* Menú de usuario (abajo del sidebar) */}
-                <div className="px-3 py-4 border-t border-gray-100">
+                <div className="px-3 py-4 border-t border-nx-line">
                     <Dropdown>
                         <Button
                             aria-label="Menú de usuario"
-                            className="h-auto w-full justify-start gap-3 rounded-xl border border-gray-200 bg-white p-3 text-left text-black hover:bg-gray-50"
+                            className="h-auto w-full justify-start gap-3 rounded-xl border border-nx-line bg-nx-surface p-3 text-left text-nx-text hover:bg-nx-hover"
                         >
-                            <span aria-hidden className="flex size-10 shrink-0 items-center justify-center rounded-full bg-gray-900 text-sm font-medium text-white">
+                            <span aria-hidden className="flex size-10 shrink-0 items-center justify-center rounded-full bg-nx-text text-sm font-medium text-nx-surface">
                                 {me ? initials(me) : ""}
                             </span>
                             <span className="flex min-w-0 flex-1 flex-col">

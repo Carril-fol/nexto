@@ -11,7 +11,7 @@ export default function InterviewRow({ interview, subtitle, saving, onStatusChan
     const when = formatDateTime(interview.scheduled_at);
 
     return (
-        <li className="flex items-center gap-3 rounded-lg border border-nx-line bg-white px-3 py-2 text-sm">
+        <li className="flex items-center gap-3 rounded-lg border border-nx-line bg-nx-surface px-3 py-2 text-sm">
             <div className="min-w-0 flex-1">
                 <time dateTime={interview.scheduled_at} className="tabular-nums">{when}</time>
                 {subtitle && <p className="truncate text-xs text-nx-muted">{subtitle}</p>}
@@ -27,7 +27,7 @@ export default function InterviewRow({ interview, subtitle, saving, onStatusChan
                 isIconOnly
                 aria-label={`Borrar la entrevista del ${when}`}
                 variant="secondary"
-                className="bg-white text-black border rounded-md hover:bg-gray-200"
+                className="bg-nx-surface text-nx-text border rounded-md hover:bg-nx-hover"
                 isDisabled={saving}
                 onPress={() => onDelete(interview.id)}
             >

@@ -30,7 +30,7 @@ export function ActionsList({ postulation, onEdit, onDelete }: ActionsListProps)
                 isIconOnly
                 aria-label={`Editar ${postulation.position}`}
                 variant="secondary"
-                className="bg-white text-black border rounded-md hover:bg-gray-200 transition duration-120 ease-out"
+                className="bg-nx-surface text-nx-text border rounded-md hover:bg-nx-hover transition duration-120 ease-out"
                 onPress={() => onEdit(postulation)}
             >
                 <Pencil className="size-4" />
@@ -40,7 +40,7 @@ export function ActionsList({ postulation, onEdit, onDelete }: ActionsListProps)
                 isIconOnly
                 aria-label={`Borrar ${postulation.position}`}
                 variant="secondary"
-                className="bg-white text-black border rounded-md hover:bg-gray-200 transition duration-120 ease-out"
+                className="bg-nx-surface text-nx-text border rounded-md hover:bg-nx-hover transition duration-120 ease-out"
                 onPress={() => onDelete(postulation)}
             >
                 <Trash2 className="size-4" />
@@ -117,7 +117,7 @@ export default function PostulationTable({ postulations, loading, onEdit, onDele
     return (
         <Table
             aria-busy={loading}
-            className="hidden w-full overflow-hidden rounded-xl border border-nx-line bg-white shadow-none md:block [&_th]:border-b [&_th]:border-nx-line [&_th]:bg-gray-50 [&_th]:px-6 [&_th]:py-4 [&_th]:text-left [&_th]:text-xs [&_th]:font-medium [&_th]:uppercase [&_th]:tracking-wide [&_th]:text-nx-muted [&_td]:whitespace-nowrap [&_td]:border-b [&_td]:border-nx-line [&_td]:px-6 [&_td]:py-6 [&_td]:text-sm [&_tr:last-child_td]:border-b-0"
+            className="hidden w-full overflow-hidden rounded-xl border border-nx-line bg-nx-surface shadow-none md:block [&_th]:border-b [&_th]:border-nx-line [&_th]:bg-nx-subtle [&_th]:px-6 [&_th]:py-4 [&_th]:text-left [&_th]:text-xs [&_th]:font-medium [&_th]:uppercase [&_th]:tracking-wide [&_th]:text-nx-muted [&_td]:whitespace-nowrap [&_td]:border-b [&_td]:border-nx-line [&_td]:px-6 [&_td]:py-6 [&_td]:text-sm [&_tr:last-child_td]:border-b-0"
         >
             <Table.ScrollContainer>
                 <Table.Content aria-label="Mis postulaciones" className="min-w-[600px]">

@@ -35,7 +35,7 @@ const columns: { title: string; links: FooterLink[] }[] = [
     },
 ];
 
-const linkClass ="rounded-sm text-sm text-gray-500 transition-colors hover:text-black focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black";
+const linkClass ="rounded-sm text-sm text-nx-muted transition-colors hover:text-nx-text focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-nx-text";
 
 function FooterAnchor({ link }: { link: FooterLink }) {
     if (link.external) {
@@ -75,17 +75,17 @@ export default async function Footer() {
     const year = new Date().getFullYear();
 
     return (
-        <footer className="border-t border-gray-200 bg-white">
+        <footer className="border-t border-nx-line bg-nx-surface">
             <div className="mx-auto w-full max-w-6xl px-5 sm:px-8">
                 <div className="grid grid-cols-2 gap-10 py-12 md:grid-cols-[minmax(0,1.5fr)_repeat(3,minmax(0,1fr))]">
                     <div className="col-span-2 min-w-0 md:col-span-1">
                         <Link
                             href="/"
-                            className="inline-flex rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black"
+                            className="inline-flex rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-nx-text"
                         >
                             <Logo />
                         </Link>
-                        <p className="mt-3 max-w-[32ch] text-sm leading-relaxed text-gray-500">
+                        <p className="mt-3 max-w-[32ch] text-sm leading-relaxed text-nx-muted">
                             Registrá cada postulación y seguí su estado hasta la
                             respuesta final.
                         </p>
@@ -93,7 +93,7 @@ export default async function Footer() {
 
                     {columns.map((column) => (
                         <nav key={column.title} aria-label={column.title}>
-                            <p className="text-sm font-semibold text-black">{column.title}</p>
+                            <p className="text-sm font-semibold text-nx-text">{column.title}</p>
                             <ul className="mt-3 flex flex-col gap-2">
                                 {column.links.map((link) => (
                                     <li key={link.label}>
@@ -105,7 +105,7 @@ export default async function Footer() {
                     ))}
                 </div>
 
-                <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 border-t border-gray-200 py-6 text-sm text-gray-500">
+                <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 border-t border-nx-line py-6 text-sm text-nx-muted">
                     <p>© {year} Folco Carril</p>
                     <p>Hecho en Argentina.</p>
                 </div>

@@ -23,7 +23,7 @@ export default function DeleteFormPostulation({ postulation, onDeleted, onClose 
                             <p className="text-sm">
                                 ¿Estás seguro que querés eliminar la postulación a <strong>{postulation.position}</strong> en <strong>{postulation.company}</strong>?
                             </p>
-                            <p className="text-sm text-gray-500">
+                            <p className="text-sm text-nx-muted">
                                 Tranquilo, todavía vas a poder ver tus postulaciones eliminadas desde el historial.
                             </p>
                         </Modal.Body>

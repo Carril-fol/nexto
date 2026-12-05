@@ -30,22 +30,22 @@ export default function CurriculumDropzone({ file, onChange, hint }: CurriculumD
     if (file) {
         return (
             <div className="flex flex-col gap-1.5">
-                <div className="flex items-center gap-3 rounded-lg border border-violet-200 bg-violet-50 px-4 py-3">
-                    <FileText className="size-6 shrink-0 text-violet-700" aria-hidden="true" />
+                <div className="flex items-center gap-3 rounded-lg border border-violet-200 dark:border-violet-800 bg-violet-50 dark:bg-violet-950/40 px-4 py-3">
+                    <FileText className="size-6 shrink-0 text-violet-700 dark:text-violet-400" aria-hidden="true" />
                     <div className="min-w-0 flex-1">
-                        <p className="truncate text-sm font-medium text-gray-900">{file.name}</p>
-                        <p className="text-xs text-gray-500">{formatSize(file.size)}</p>
+                        <p className="truncate text-sm font-medium text-nx-text">{file.name}</p>
+                        <p className="text-xs text-nx-muted">{formatSize(file.size)}</p>
                     </div>
                     <button
                         type="button"
                         aria-label={`Quitar ${file.name}`}
                         onClick={() => onChange(null)}
-                        className="rounded-md p-1 text-gray-500 hover:bg-violet-100 hover:text-gray-900"
+                        className="rounded-md p-1 text-nx-muted hover:bg-violet-100 dark:hover:bg-violet-900/40 hover:text-nx-text"
                     >
                         <X className="size-4" />
                     </button>
                 </div>
-                {hint && <p className="text-xs text-gray-500">{hint}</p>}
+                {hint && <p className="text-xs text-nx-muted">{hint}</p>}
             </div>
         );
     }
@@ -57,15 +57,15 @@ export default function CurriculumDropzone({ file, onChange, hint }: CurriculumD
                 onDragOver={(e) => { e.preventDefault(); setIsDragging(true); }}
                 onDragLeave={() => setIsDragging(false)}
                 onDrop={onDrop}
-                className={`flex cursor-pointer flex-col items-center justify-center gap-2 rounded-lg border-2 border-dashed px-4 py-8 text-center transition-colors focus-within:ring-2 focus-within:ring-violet-500 ${isDragging ? "border-violet-500 bg-violet-50" : "border-gray-300 hover:border-violet-400 hover:bg-gray-50"}`}
+                className={`flex cursor-pointer flex-col items-center justify-center gap-2 rounded-lg border-2 border-dashed px-4 py-8 text-center transition-colors focus-within:ring-2 focus-within:ring-violet-500 ${isDragging ? "border-violet-500 bg-violet-50 dark:bg-violet-950/40" : "border-nx-line hover:border-violet-400 hover:bg-nx-hover"}`}
             >
-                <span className="flex size-12 items-center justify-center rounded-full bg-violet-100">
-                    <Upload className="size-6 text-violet-700" aria-hidden="true" />
+                <span className="flex size-12 items-center justify-center rounded-full bg-violet-100 dark:bg-violet-900/40">
+                    <Upload className="size-6 text-violet-700 dark:text-violet-400" aria-hidden="true" />
                 </span>
-                <span className="text-sm text-gray-900">
-                    <span className="font-medium text-violet-700">Hacé clic para subir</span> o arrastrá tu CV acá
+                <span className="text-sm text-nx-text">
+                    <span className="font-medium text-violet-700 dark:text-violet-400">Hacé clic para subir</span> o arrastrá tu CV acá
                 </span>
-                <span className="text-xs text-gray-500">PDF, máx. 5 MB</span>
+                <span className="text-xs text-nx-muted">PDF, máx. 5 MB</span>
                 <input
                     id={inputId}
                     type="file"

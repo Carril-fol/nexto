@@ -12,13 +12,13 @@ export default function Page() {
             <main className="auth-shell">
                 <div className="auth-card">
                     <h1 className="auth-title">Recuperá tu contraseña</h1>
-                    <p className="mt-1.5 text-sm text-gray-500">Ingresá tu email y te mandamos un link para crear una nueva.</p>
+                    <p className="mt-1.5 text-sm text-nx-muted">Ingresá tu email y te mandamos un link para crear una nueva.</p>
 
                     <div className="mt-8">
                         <ForgotPasswordForm />
                     </div>
 
-                    <p className="mt-6 text-sm text-gray-500">
+                    <p className="mt-6 text-sm text-nx-muted">
                         ¿Te acordaste?{" "}
                         <Link href="/auth/login" className="nx-link">
                             Iniciá sesión

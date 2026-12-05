@@ -12,13 +12,13 @@ export default function RegisterForm() {
 
     if (registeredEmail) {
         return (
-            <div role="status" className="flex flex-col items-start gap-3 text-sm text-gray-700">
+            <div role="status" className="flex flex-col items-start gap-3 text-sm text-nx-muted">
                 <p className="alert-success">
                     ¡Listo! Te mandamos un mail a <strong>{registeredEmail}</strong>. Abrí el link para verificar tu cuenta y después iniciá sesión.
                 </p>
-                <p className="text-gray-500">¿No te llegó? Revisá la carpeta de spam o pedí uno nuevo.</p>
+                <p className="text-nx-muted">¿No te llegó? Revisá la carpeta de spam o pedí uno nuevo.</p>
                 {resend.status === "sent" ? (
-                    <p className="text-[13px] text-green-700">Te mandamos un mail nuevo.</p>
+                    <p className="text-[13px] text-green-700 dark:text-green-400">Te mandamos un mail nuevo.</p>
                 ) : (
                     <Button
                         type="button"
@@ -30,7 +30,7 @@ export default function RegisterForm() {
                         {resend.status === "sending" ? "Enviando…" : "Reenviar mail de verificación"}
                     </Button>
                 )}
-                {resend.status === "error" && <p className="text-[13px] text-red-700">{resend.message}</p>}
+                {resend.status === "error" && <p className="text-[13px] text-red-700 dark:text-red-400">{resend.message}</p>}
                 <Link href="/auth/login" className="nx-link">
                     Ir a iniciar sesión
                 </Link>

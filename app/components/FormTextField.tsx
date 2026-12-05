@@ -34,8 +34,8 @@ export function FormTextField<TIn extends FieldValues, TOut extends FieldValues>
                     {multiline
                         ? <TextArea ref={field.ref} placeholder={placeholder} />
                         : <Input ref={field.ref} placeholder={placeholder} className="h-10 w-full" />}
-                    {hint && !error && <p className="text-[13px] text-gray-500">{hint}</p>}
-                    <FieldError className="text-[13px] text-red-700">{error?.message}</FieldError>
+                    {hint && !error && <p className="text-[13px] text-nx-muted">{hint}</p>}
+                    <FieldError className="text-[13px] text-red-700 dark:text-red-400">{error?.message}</FieldError>
                 </TextField>
             )}
         />
