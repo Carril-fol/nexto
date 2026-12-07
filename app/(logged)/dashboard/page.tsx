@@ -2,8 +2,8 @@
 
 import { motion, type Variants } from "motion/react";
 
-import PostulationsSection from "@/app/features/postulations/components/PostulationsSection";
-import PostulationCounts from "@/app/features/postulations/components/PostulationCounts";
+import PostulationsSection from "@/app/features/postulations/components/postulations/PostulationsSection";
+import PostulationCounts from "@/app/features/postulations/components/postulations/PostulationCounts";
 import { useMe } from "@/app/features/users/hooks/useMe";
 
 const container: Variants = {

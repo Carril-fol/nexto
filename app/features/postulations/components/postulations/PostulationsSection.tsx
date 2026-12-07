@@ -3,13 +3,16 @@
 import { Pagination } from "@heroui/react";
 
 import { usePostulations } from "@/app/features/postulations/hooks/usePostulations";
+import { useBoard } from "@/app/features/postulations/hooks/useBoard";
+import { ALL_STATUS } from "@/app/features/postulations/postulations.constants";
 
-import PostulationsHeader from "@/app/features/postulations/components/PostulationsHeader";
-import PostulationTable from "@/app/features/postulations/components/PostulationTable";
-import PostulationCards from "@/app/features/postulations/components/PostulationCards";
+import PostulationsHeader from "@/app/features/postulations/components/postulations/PostulationsHeader";
+import PostulationTable from "@/app/features/postulations/components/postulations/PostulationTable";
+import PostulationCards from "@/app/features/postulations/components/postulations/PostulationCards";
+import KanbanBoard from "@/app/features/postulations/components/kanban/KanbanBoard";
 
-import UpdateFormPostulation from "@/app/features/postulations/components/forms/UpdateFormPostulation";
-import DeleteFormPostulation from "@/app/features/postulations/components/forms/DeleteFormPostulation";
+import UpdateFormPostulation from "@/app/features/postulations/components/postulations/forms/UpdateFormPostulation";
+import DeleteFormPostulation from "@/app/features/postulations/components/postulations/forms/DeleteFormPostulation";
 
 
 export default function PostulationsSection() {
@@ -33,12 +36,21 @@ export default function PostulationsSection() {
         sort,
         changeSort,
         setPage,
+        term,
+        view,
+        setView,
     } = usePostulations();
+
+    const isBoard = view === "board";
+    const { moving, moveError, register, move, reloadBoard } = useBoard();
+    const boardFilters = { q: term, priority: priority === ALL_STATUS ? undefined : priority, sort };
+    // Creating, editing or deleting refreshes whichever view is on screen
+    const reload = isBoard ? reloadBoard : loadPostulations;
 
     return (
         <div className="flex flex-col gap-6">
             <PostulationsHeader
-                loading={loading}
+                loading={!isBoard && loading}
                 search={search}
                 status={status}
                 onStatusChange={changeStatus}
@@ -46,31 +58,49 @@ export default function PostulationsSection() {
                 onPriorityChange={changePriority}
                 sort={sort}
                 onSortChange={changeSort}
-                loadPostulations={loadPostulations}
+                loadPostulations={reload}
+                view={view}
+                onViewChange={setView}
             />
 
-            {error && <p className="text-sm text-red-500">{error}</p>}
+            {isBoard ? (
+                <>
+                    {moveError && <p role="alert" className="text-sm text-red-500">{moveError}</p>}
+                    <KanbanBoard
+                        filters={boardFilters}
+                        moving={moving}
+                        register={register}
+                        onMove={move}
+                        onEdit={setEditing}
+                        onDelete={setDeleting}
+                    />
+                </>
+            ) : (
+                <>
+                    {error && <p className="text-sm text-red-500">{error}</p>}
 
-            <PostulationTable
-                postulations={postulations}
-                loading={loading}
-                onEdit={setEditing}
-                onDelete={setDeleting}
-            />
+                    <PostulationTable
+                        postulations={postulations}
+                        loading={loading}
+                        onEdit={setEditing}
+                        onDelete={setDeleting}
+                    />
 
-            {/* The table is md+ only; these cards are its small-screen version */}
-            <PostulationCards
-                postulations={postulations}
-                loading={loading}
-                onEdit={setEditing}
-                onDelete={setDeleting}
-            />
+                    {/* The table is md+ only; these cards are its small-screen version */}
+                    <PostulationCards
+                        postulations={postulations}
+                        loading={loading}
+                        onEdit={setEditing}
+                        onDelete={setDeleting}
+                    />
+                </>
+            )}
 
             {editing && (
                 <UpdateFormPostulation
                     key={editing.id}
                     postulation={editing}
-                    onUpdated={loadPostulations}
+                    onUpdated={reload}
                     onClose={() => setEditing(null)}
                 />
             )}
@@ -79,12 +109,12 @@ export default function PostulationsSection() {
                 <DeleteFormPostulation
                     key={deleting.id}
                     postulation={deleting}
-                    onDeleted={handleDeleted}
+                    onDeleted={isBoard ? reloadBoard : handleDeleted}
                     onClose={() => setDeleting(null)}
                 />
             )}
 
-            {!loading && totalPages > 1 && (
+            {!isBoard && !loading && totalPages > 1 && (
                 <Pagination className="justify-end">
                     <Pagination.Content className="flex-wrap">
                         <Pagination.Item>

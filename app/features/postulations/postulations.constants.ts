@@ -1,3 +1,5 @@
+import type { BoardColumn } from "@/app/features/postulations/postulations.type";
+
 export const POSTULATION_PREFIX = "/applications/api/v1";
 
 export const PAGE_SIZE = 20;
@@ -62,6 +64,9 @@ export const COLUMNS = [
 export const STATUS_OPTIONS = Object.entries(STATUS)
     .filter(([id]) => id !== "deleted")
     .map(([id, label]) => ({ id, label }));
+
+// Kanban columns, in pipeline order
+export const BOARD_COLUMNS = STATUS_OPTIONS.map(({ id }) => id as BoardColumn);
 
 // List filters; the API's sort values ("newest" is its default)
 export const ALL_STATUS = "all";

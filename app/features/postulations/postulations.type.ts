@@ -11,6 +11,8 @@ import type {
 
 export type PostulationStatus = keyof typeof STATUS;
 
+export type PostulationsView = "list" | "board";
+
 export type PostulationSort = (typeof SORT_OPTIONS)[number]["id"];
 
 export type StatusFilter = PostulationStatus | typeof ALL_STATUS;
@@ -30,9 +32,14 @@ export type GetPostulationsParams = {
     sort?: PostulationSort;
 };
 
+export type BoardFilters = Omit<GetPostulationsParams, "limit" | "offset" | "status">;
+
+// The form's statuses: every board column except "deleted"
+export type BoardColumn = Postulation["status"];
+
 export type UpdatePostulationParams = {
     id: string;
-    data: UpdatePostulationSchema;
+    data: Partial<UpdatePostulationSchema>;
 };
 
 // Hooks
@@ -86,6 +93,16 @@ export type PostulationsHeaderProps = {
     sort: PostulationSort;
     onSortChange: (sort: PostulationSort) => void;
     loadPostulations: () => void;
+    view: PostulationsView;
+    onViewChange: (view: PostulationsView) => void;
+};
+
+export type KanbanBoardProps = Pick<PostulationListProps, "onEdit" | "onDelete"> & {
+    filters: BoardFilters;
+    // Postulations mid-move, already shown in their new column
+    moving: Record<string, Postulation>;
+    register: (status: BoardColumn, reload: () => Promise<unknown>) => () => void;
+    onMove: (postulation: Postulation, status: BoardColumn) => void;
 };
 
 export type DeleteFormPostulationProps = {
@@ -95,3 +112,15 @@ export type DeleteFormPostulationProps = {
 };
 
 export type UpdateFormPostulationProps = UseUpdateFormPostulationParams;
+
+export type KanbanCardProps = Pick<KanbanBoardProps, "onMove" | "onEdit" | "onDelete"> & {
+    postulation: Postulation;
+    overlay?: boolean;
+};
+
+export type KanbanMoveMenuProps = Pick<KanbanCardProps, "postulation" | "onMove">;
+
+export type KanbanColumnProps = Pick<KanbanBoardProps, "filters" | "moving" | "register"> & {
+    status: BoardColumn;
+    cardHandlers: Pick<KanbanBoardProps, "onMove" | "onEdit" | "onDelete">;
+};

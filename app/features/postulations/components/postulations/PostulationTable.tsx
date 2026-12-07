@@ -5,8 +5,8 @@ import { Pencil, Trash2 } from "lucide-react";
 import { COLUMNS, MODALITY_OPTIONS } from "@/app/features/postulations/postulations.constants";
 import { formatDate } from "@/app/features/postulations/postulations.utils";
 
-import StatusChip from "@/app/features/postulations/components/StatusChip";
-import PriorityChip from "@/app/features/postulations/components/PriorityChip";
+import StatusChip from "@/app/features/postulations/components/postulations/StatusChip";
+import PriorityChip from "@/app/features/postulations/components/postulations/PriorityChip";
 import CurriculumLink from "@/app/features/curriculums/components/CurriculumLink";
 
 import type { ActionsListProps, PostulationListProps, PostulationRowsProps } from "@/app/features/postulations/postulations.type";

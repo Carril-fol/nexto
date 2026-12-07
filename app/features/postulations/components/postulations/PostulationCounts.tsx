@@ -1,4 +1,4 @@
-import CardCount from "@/app/features/postulations/components/CardCount";
+import CardCount from "@/app/features/postulations/components/postulations/CardCount";
 import { useCountPostulations } from "@/app/features/postulations/hooks/useCountPostulations";
 import { STATUS_KEYS } from "@/app/features/postulations/postulations.constants";
 

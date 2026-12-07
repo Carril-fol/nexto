@@ -1,14 +1,14 @@
-import { Button, Input } from "@heroui/react";
-import { RefreshCw, Search } from "lucide-react";
+import { Button, Input, ToggleButton, ToggleButtonGroup } from "@heroui/react";
+import { List, RefreshCw, Search, SquareKanban } from "lucide-react";
 
 import { PRIORITY_FILTER_OPTIONS, SORT_OPTIONS, STATUS_FILTER_OPTIONS } from "@/app/features/postulations/postulations.constants";
 
-import CreateFormPostulation from "@/app/features/postulations/components/forms/CreateFormPostulation";
+import CreateFormPostulation from "@/app/features/postulations/components/postulations/forms/CreateFormPostulation";
 
 import FilterSelect from "@/app/components/FilterSelect";
-import type { PostulationSort, PostulationsHeaderProps, PriorityFilter, StatusFilter } from "@/app/features/postulations/postulations.type";
+import type { PostulationSort, PostulationsHeaderProps, PostulationsView, PriorityFilter, StatusFilter } from "@/app/features/postulations/postulations.type";
 
-export default function PostulationsHeader({ loading, search, status, onStatusChange, priority, onPriorityChange, sort, onSortChange, loadPostulations }: PostulationsHeaderProps) {
+export default function PostulationsHeader({ loading, search, status, onStatusChange, priority, onPriorityChange, sort, onSortChange, loadPostulations, view, onViewChange }: PostulationsHeaderProps) {
     return (
         <header className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
             <div className="flex flex-col gap-1">
@@ -18,12 +18,33 @@ export default function PostulationsHeader({ loading, search, status, onStatusCh
             </div>
 
             <div className="flex flex-wrap items-center gap-2">
-                <FilterSelect<StatusFilter>
-                    label="Filtrar por estado"
-                    value={status}
-                    options={STATUS_FILTER_OPTIONS as { id: StatusFilter; label: string }[]}
-                    onChange={onStatusChange}
-                />
+                <ToggleButtonGroup
+                    aria-label="Vista de postulaciones"
+                    selectionMode="single"
+                    disallowEmptySelection
+                    selectedKeys={[view]}
+                    onSelectionChange={(keys) => {
+                        const [next] = keys;
+                        if (next) onViewChange(next as PostulationsView);
+                    }}
+                >
+                    <ToggleButton id="list" isIconOnly aria-label="Vista de lista">
+                        <List className="size-4" />
+                    </ToggleButton>
+                    <ToggleButton id="board" isIconOnly aria-label="Vista de tablero">
+                        <SquareKanban className="size-4" />
+                    </ToggleButton>
+                </ToggleButtonGroup>
+
+                {/* On the board every status is a column, so the status filter would hide columns */}
+                {view === "list" && (
+                    <FilterSelect<StatusFilter>
+                        label="Filtrar por estado"
+                        value={status}
+                        options={STATUS_FILTER_OPTIONS as { id: StatusFilter; label: string }[]}
+                        onChange={onStatusChange}
+                    />
+                )}
 
                 <FilterSelect<PriorityFilter>
                     label="Filtrar por prioridad"

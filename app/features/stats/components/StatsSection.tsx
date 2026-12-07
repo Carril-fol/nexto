@@ -2,7 +2,7 @@
 
 import { Card, Skeleton } from "@heroui/react";
 
-import PostulationCounts from "@/app/features/postulations/components/PostulationCounts";
+import PostulationCounts from "@/app/features/postulations/components/postulations/PostulationCounts";
 import { useStats } from "@/app/features/stats/hooks/useStats";
 
 // "2026-12-07" -> "07/12", without going through Date (no timezone shift)

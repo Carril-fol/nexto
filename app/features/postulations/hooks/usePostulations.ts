@@ -6,7 +6,7 @@ import { getPostulations } from "@/app/features/postulations/postulations.servic
 import { useCountPostulations } from "@/app/features/postulations/hooks/useCountPostulations";
 import { ALL_STATUS, PAGE_SIZE } from "@/app/features/postulations/postulations.constants";
 
-import type { PostulationSort, PriorityFilter, StatusFilter } from "@/app/features/postulations/postulations.type";
+import type { PostulationSort, PostulationsView, PriorityFilter, StatusFilter } from "@/app/features/postulations/postulations.type";
 
 export const usePostulations = () => {
     const [term, setTerm] = useState("");
@@ -14,12 +14,14 @@ export const usePostulations = () => {
     const [priority, setPriority] = useState<PriorityFilter>(ALL_STATUS);
     const [sort, setSort] = useState<PostulationSort>("newest");
     const [page, setPage] = useState(1);
+    const [view, setView] = useState<PostulationsView>("list");
     const [editing, setEditing] = useState<Postulation | null>(null);
     const [deleting, setDeleting] = useState<Postulation | null>(null);
 
     const offset = (page - 1) * PAGE_SIZE;
     const { data, error, isValidating, mutate } = useSWR(
-        ["postulations", term, status, priority, sort, page],
+        // The board fetches its own data, so the list stays idle while it's shown
+        view === "list" ? ["postulations", term, status, priority, sort, page] : null,
         () => getPostulations({
             limit: PAGE_SIZE,
             offset,
@@ -69,6 +71,9 @@ export const usePostulations = () => {
 
     return {
         postulations,
+        term,
+        view,
+        setView,
         editing,
         setEditing,
         deleting,

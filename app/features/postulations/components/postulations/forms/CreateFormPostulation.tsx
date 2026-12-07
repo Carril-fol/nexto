@@ -5,7 +5,7 @@ import { Modal, Button, Form } from "@heroui/react";
 import { Plus } from "lucide-react";
 
 import { useCreateFormPostulation } from "@/app/features/postulations/hooks/useCreateFormPostulation";
-import PostulationFields from "@/app/features/postulations/components/PostulationFields";
+import PostulationFields from "@/app/features/postulations/components/postulations/PostulationFields";
 
 export default function CreateFormPostulation({ onCreated }: { onCreated: () => void }) {
     const [isOpen, setIsOpen] = useState(false);

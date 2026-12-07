@@ -3,8 +3,8 @@
 import { Modal, Button, Form } from "@heroui/react";
 
 import { useUpdateFormPostulation } from "@/app/features/postulations/hooks/useUpdateFormPostulation";
-import PostulationFields from "@/app/features/postulations/components/PostulationFields";
-import StatusHistory from "@/app/features/postulations/components/StatusHistory";
+import PostulationFields from "@/app/features/postulations/components/postulations/PostulationFields";
+import StatusHistory from "@/app/features/postulations/components/postulations/StatusHistory";
 import InterviewsSection from "@/app/features/interviews/components/InterviewsSection";
 
 import type { UpdateFormPostulationProps } from "@/app/features/postulations/postulations.type";

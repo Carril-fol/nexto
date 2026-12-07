@@ -2,10 +2,10 @@ import { Skeleton } from "@heroui/react";
 
 import { formatDate } from "@/app/features/postulations/postulations.utils";
 
-import StatusChip from "@/app/features/postulations/components/StatusChip";
-import PriorityChip from "@/app/features/postulations/components/PriorityChip";
+import StatusChip from "@/app/features/postulations/components/postulations/StatusChip";
+import PriorityChip from "@/app/features/postulations/components/postulations/PriorityChip";
 import CurriculumLink from "@/app/features/curriculums/components/CurriculumLink";
-import { ActionsList, OfferLink } from "@/app/features/postulations/components/PostulationTable";
+import { ActionsList, OfferLink } from "@/app/features/postulations/components/postulations/PostulationTable";
 
 import type { PostulationListProps } from "@/app/features/postulations/postulations.type";
 const renderCards = ({ postulations, loading, onEdit, onDelete }: PostulationListProps) => {
