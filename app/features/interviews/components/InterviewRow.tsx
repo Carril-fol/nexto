@@ -1,13 +1,13 @@
 import { Button } from "@heroui/react";
-import { Trash2 } from "lucide-react";
+import { CalendarPlus, Trash2 } from "lucide-react";
 
 import FilterSelect from "@/app/components/FilterSelect";
 import { INTERVIEW_STATUS_OPTIONS } from "@/app/features/interviews/interviews.constants";
-import { formatDateTime } from "@/app/features/interviews/interviews.utils";
+import { formatDateTime, googleCalendarUrl } from "@/app/features/interviews/interviews.utils";
 
 import type { InterviewRowProps } from "@/app/features/interviews/interviews.type";
 
-export default function InterviewRow({ interview, subtitle, saving, onStatusChange, onDelete }: InterviewRowProps) {
+export default function InterviewRow({ interview, subtitle, eventTitle, saving, onStatusChange, onDelete }: InterviewRowProps) {
     const when = formatDateTime(interview.scheduled_at);
 
     return (
@@ -23,6 +23,18 @@ export default function InterviewRow({ interview, subtitle, saving, onStatusChan
                 onChange={(status) => onStatusChange(interview.id, status)}
                 className="w-36"
             />
+            {interview.status === "scheduled" && (
+                <a
+                    href={googleCalendarUrl(eventTitle, interview.scheduled_at)}
+                    target="_blank"
+                    rel="noreferrer"
+                    aria-label={`Agregar la entrevista del ${when} a Google Calendar`}
+                    title="Agregar a Google Calendar"
+                    className="inline-flex size-10 shrink-0 items-center justify-center rounded-md border bg-nx-surface text-nx-text hover:bg-nx-hover"
+                >
+                    <CalendarPlus className="size-4" />
+                </a>
+            )}
             <Button
                 isIconOnly
                 aria-label={`Borrar la entrevista del ${when}`}

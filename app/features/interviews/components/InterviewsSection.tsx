@@ -8,7 +8,7 @@ import { useInterviews } from "@/app/features/interviews/hooks/useInterviews";
 import InterviewRow from "@/app/features/interviews/components/InterviewRow";
 
 // Lives inside the edit-postulation <Form>: no nested <form>, and Enter must not save the postulation
-export default function InterviewsSection({ applicationId }: { applicationId: string }) {
+export default function InterviewsSection({ applicationId, title }: { applicationId: string; title: string }) {
     const { interviews, loading, saving, error, add, changeStatus, remove } = useInterviews(applicationId);
     const [when, setWhen] = useState("");
 
@@ -32,6 +32,7 @@ export default function InterviewsSection({ applicationId }: { applicationId: st
                         <InterviewRow
                             key={interview.id}
                             interview={interview}
+                            eventTitle={title}
                             saving={saving}
                             onStatusChange={changeStatus}
                             onDelete={remove}

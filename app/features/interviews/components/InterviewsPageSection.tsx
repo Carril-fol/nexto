@@ -36,6 +36,7 @@ export default function InterviewsPageSection() {
                                     key={interview.id}
                                     interview={interview}
                                     subtitle={subtitle(interview)}
+                                    eventTitle={subtitle(interview)}
                                     saving={saving}
                                     onStatusChange={changeStatus}
                                     onDelete={remove}

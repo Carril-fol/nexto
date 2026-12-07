@@ -28,7 +28,10 @@ export default function UpdateFormPostulation({ postulation, onUpdated, onClose 
 
                                 <PostulationFields control={control} file={file} onFileChange={setFile} />
 
-                                <InterviewsSection applicationId={postulation.id} />
+                                <InterviewsSection
+                                    applicationId={postulation.id}
+                                    title={[postulation.position, postulation.company].filter(Boolean).join(" · ")}
+                                />
 
                                 <StatusHistory id={postulation.id} />
                             </Modal.Body>
