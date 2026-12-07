@@ -15,7 +15,7 @@ Los imports usan el alias `@/` desde la raíz del repo (`@/app/...`).
 ## Estructura
 - `app/layout.tsx`: layout raíz (fuentes, `Providers`, `Footer`)
 - `app/providers.tsx`: providers de cliente (`MotionConfig`, `ToastProvider` de HeroUI)
-- `app/(public)/`: páginas sin sesión: landing (`page.tsx`), `auth/login`, `auth/register`, `auth/forgot-password`, `auth/google/callback`, `verify-email`, `reset-password`
+- `app/(public)/`: páginas sin sesión: landing (`page.tsx`), `auth/login`, `auth/register`, `auth/forgot-password`, `auth/google/callback`, `verify-email`, `reset-password`, `confirm-email`
 - `app/(logged)/`: páginas con sesión, con `layout.tsx` compartido (sidebar): `dashboard` (postulaciones), `dashboard/curriculums`, `dashboard/interviews`, `dashboard/stats` y `configurations`
 - `app/features/<feature>/`: `auth`, `users`, `postulations`, `curriculums`, `interviews`, `stats`, `landing`
 - `app/components/`: componentes compartidos entre features (`SidebarLogged`, `NavbarUnlogged`, `FormTextField`, `FormSelectField`, `FilterSelect`, `Logo`, `Footer`)
@@ -49,7 +49,7 @@ Las pages solo arman títulos y secciones (el sidebar, el centrado, los márgene
 - Si la API responde 401 (cookie vencida o inválida), el interceptor de `api.ts` navega a `/auth/login?session=expired` y `proxy.ts` borra la cookie (al ser HttpOnly, solo el servidor puede). Las llamadas a `/auth/*` quedan fuera del interceptor.
 - Usuario logueado: `useMe()` (`app/features/users/hooks/useMe.ts`).
 - Google: el backend redirige a `/auth/google/callback`, que reenvía `code` y `state` al callback de la API. El host del front y el de la API tienen que coincidir (`localhost` vs `127.0.0.1`) o la cookie CSRF de OAuth no viaja.
-- Links de mails del backend: `/verify-email?token=...` y `/reset-password?token=...`.
+- Links de mails del backend: `/verify-email?token=...`, `/reset-password?token=...` y `/confirm-email?token=...` (cambio de email; no pide sesión).
 
 ## UI
 - Componentes de HeroUI v3 (`Button`, `Form`, `Modal`, `Dropdown`, `TextField`...). Los campos de formularios van con `FormTextField` / `FormSelectField` (react-hook-form `Controller`). Para selects fuera de un formulario (filtros, cambios en línea) usar `FilterSelect`.

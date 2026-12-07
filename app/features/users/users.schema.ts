@@ -20,3 +20,10 @@ export const ChangePasswordSchema = z.object({
 });
 
 export type ChangePasswordInput = z.infer<typeof ChangePasswordSchema>;
+
+export const ChangeEmailSchema = z.object({
+    new_email: z.string().trim().pipe(z.email("Ingresá un email válido.")),
+    current_password: z.string().min(1, "Ingresá tu contraseña actual."),
+});
+
+export type ChangeEmailInput = z.infer<typeof ChangeEmailSchema>;

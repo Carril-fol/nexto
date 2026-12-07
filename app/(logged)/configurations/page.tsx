@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { Button } from "@heroui/react";
 
+import ChangeEmailForm from "@/app/features/users/components/ChangeEmailForm";
 import ChangePasswordForm from "@/app/features/users/components/ChangePasswordForm";
 import DeleteAccountForm from "@/app/features/users/components/DeleteAccountForm";
 import ProfileForm from "@/app/features/users/components/ProfileForm";
@@ -22,6 +23,16 @@ export default function Page() {
                 <section className="flex flex-col gap-4 rounded-xl bg-nx-surface p-6 dark:border dark:border-nx-line">
                     <h2 className="text-lg font-semibold">Datos personales</h2>
                     <ProfileForm />
+                </section>
+
+                <section className="flex flex-col gap-4 rounded-xl bg-nx-surface p-6 dark:border dark:border-nx-line">
+                    <div className="flex flex-col gap-1">
+                        <h2 className="text-lg font-semibold">Email</h2>
+                        <p className="text-sm text-nx-muted">
+                            Te mandamos un link al email nuevo para confirmarlo. Si entrás con Google y no tenés contraseña, creá una con &quot;Olvidé mi contraseña&quot; en el login.
+                        </p>
+                    </div>
+                    <ChangeEmailForm />
                 </section>
 
                 <section className="flex flex-col gap-4 rounded-xl bg-nx-surface p-6 dark:border dark:border-nx-line">
