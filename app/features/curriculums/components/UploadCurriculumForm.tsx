@@ -65,7 +65,7 @@ export default function UploadCurriculumForm({ onUploaded }: { onUploaded: () =>
 
                             <form onSubmit={onSubmit} className="flex flex-col gap-4">
                                 <Modal.Body className="flex flex-col gap-4">
-                                    {error && <p role="alert" className="text-red-500 text-sm">{error}</p>}
+                                    {error && <p role="alert" className="text-red-700 dark:text-red-400 text-sm">{error}</p>}
 
                                     <CurriculumDropzone file={file} onChange={onFileChange} />
 

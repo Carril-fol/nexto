@@ -90,8 +90,8 @@ export const SORT_OPTIONS = [
 export const STATUS_STYLES = {
     applied: { chip: "bg-blue-600/10", text: "text-blue-700 dark:text-blue-400", dot: "bg-blue-600" },
     interview: { chip: "bg-amber-600/10", text: "text-amber-700 dark:text-amber-400", dot: "bg-amber-600" },
-    offer: { chip: "bg-green-600/10", text: "text-green-700 dark:text-green-400", dot: "bg-green-600" },
+    offer: { chip: "bg-green-600/10", text: "text-green-800 dark:text-green-400", dot: "bg-green-600" },
     rejected: { chip: "bg-red-600/10", text: "text-red-700 dark:text-red-400", dot: "bg-red-600" },
     withdrawn: { chip: "bg-neutral-500/10", text: "text-neutral-600 dark:text-neutral-300", dot: "bg-neutral-500" },
-    deleted: { chip: "bg-neutral-400/10", text: "text-neutral-500 dark:text-neutral-400", dot: "bg-neutral-400" },
+    deleted: { chip: "bg-neutral-400/10", text: "text-neutral-600 dark:text-neutral-400", dot: "bg-neutral-400" },
 };

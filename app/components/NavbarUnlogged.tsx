@@ -1,6 +1,5 @@
 import { useState } from 'react';
 import Link from 'next/link';
-import { Button } from '@heroui/react';
 import Logo from '@/app/components/Logo';
 
 type NavItem = {
@@ -48,15 +47,11 @@ export default function NavbarUnlogged() {
 
                     {/* Botón de Acción Principal (Escritorio) */}
                     <div className="hidden md:flex items-center gap-4">
-                        <Link href="/auth/login">
-                            <Button className="w-full bg-transparent border border-violet-800 dark:border-violet-400 hover:bg-violet-800 text-violet-800 dark:text-violet-300 hover:text-white px-4 py-2 rounded-md cursor-pointer transition-colors">
-                                Iniciar Sesión
-                            </Button>
+                        <Link href="/auth/login" className="inline-flex items-center justify-center text-sm font-medium w-full bg-transparent border border-violet-800 dark:border-violet-400 hover:bg-violet-800 text-violet-800 dark:text-violet-300 hover:text-white px-4 py-2 rounded-md cursor-pointer transition-colors">
+                            Iniciar Sesión
                         </Link>
-                        <Link href="/auth/register">
-                            <Button className="btn-primary text-white px-4 py-2 cursor-pointer transition-colors">
-                                Registrarse
-                            </Button>
+                        <Link href="/auth/register" className="inline-flex items-center justify-center text-sm font-medium btn-primary text-white px-4 py-2 cursor-pointer transition-colors">
+                            Registrarse
                         </Link>
                     </div>
 
@@ -93,15 +88,11 @@ export default function NavbarUnlogged() {
                     {renderNavItem(navItems, "block px-3 py-2 rounded-md text-base font-medium text-nx-text hover:bg-nx-hover")}
 
                     <div className="flex flex-col gap-2 px-3 pt-4 pb-2">
-                        <Link href="/auth/login">
-                            <Button className="w-full bg-transparent border border-violet-800 dark:border-violet-400 hover:bg-violet-800 text-violet-800 dark:text-violet-300 hover:text-white px-4 py-2 rounded-md cursor-pointer transition-colors">
-                                Iniciar Sesión
-                            </Button>
+                        <Link href="/auth/login" className="inline-flex items-center justify-center text-sm font-medium w-full bg-transparent border border-violet-800 dark:border-violet-400 hover:bg-violet-800 text-violet-800 dark:text-violet-300 hover:text-white px-4 py-2 rounded-md cursor-pointer transition-colors">
+                            Iniciar Sesión
                         </Link>
-                        <Link href="/auth/register">
-                            <Button className="btn-primary w-full text-white px-4 py-2 cursor-pointer transition-colors">
-                                Registrarse
-                            </Button>
+                        <Link href="/auth/register" className="inline-flex items-center justify-center text-sm font-medium btn-primary w-full text-white px-4 py-2 cursor-pointer transition-colors">
+                            Registrarse
                         </Link>
                     </div>
                 </div>

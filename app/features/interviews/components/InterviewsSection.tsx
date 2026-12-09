@@ -20,7 +20,7 @@ export default function InterviewsSection({ applicationId, title }: { applicatio
         <section className="flex flex-col gap-3">
             <h3 className="field-label">Entrevistas</h3>
 
-            {error && <p role="alert" className="text-sm text-red-500">{error}</p>}
+            {error && <p role="alert" className="text-sm text-red-700 dark:text-red-400">{error}</p>}
 
             {loading ? (
                 <p className="text-sm text-nx-muted">Cargando...</p>

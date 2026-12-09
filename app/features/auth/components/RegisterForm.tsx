@@ -30,7 +30,7 @@ export default function RegisterForm() {
                         {resend.status === "sending" ? "Enviando…" : "Reenviar mail de verificación"}
                     </Button>
                 )}
-                {resend.status === "error" && <p className="text-[13px] text-red-700 dark:text-red-400">{resend.message}</p>}
+                {resend.status === "error" && <p role="alert" className="text-[13px] text-red-700 dark:text-red-400">{resend.message}</p>}
                 <Link href="/auth/login" className="nx-link">
                     Ir a iniciar sesión
                 </Link>

@@ -19,7 +19,7 @@ export default function DeleteFormPostulation({ postulation, onDeleted, onClose 
                         </Modal.Header>
 
                         <Modal.Body className="flex flex-col gap-3">
-                            {error && <p className="text-red-500 text-sm">{error}</p>}
+                            {error && <p role="alert" className="text-red-700 dark:text-red-400 text-sm">{error}</p>}
                             <p className="text-sm">
                                 ¿Estás seguro que querés eliminar la postulación a <strong>{postulation.position}</strong> en <strong>{postulation.company}</strong>?
                             </p>

@@ -28,7 +28,7 @@ export default function InterviewRow({ interview, subtitle, eventTitle, saving, 
                     href={googleCalendarUrl(eventTitle, interview.scheduled_at)}
                     target="_blank"
                     rel="noreferrer"
-                    aria-label={`Agregar la entrevista del ${when} a Google Calendar`}
+                    aria-label={`Agregar la entrevista del ${when} a Google Calendar (se abre en una pestaña nueva)`}
                     title="Agregar a Google Calendar"
                     className="inline-flex size-10 shrink-0 items-center justify-center rounded-md border bg-nx-surface text-nx-text hover:bg-nx-hover"
                 >

@@ -1,4 +1,4 @@
-import { Input, FieldError, Label, TextArea, TextField } from "@heroui/react";
+import { Description, Input, FieldError, Label, TextArea, TextField } from "@heroui/react";
 import { Control, Controller, FieldPath, FieldValues } from "react-hook-form";
 
 type Props<TIn extends FieldValues, TOut extends FieldValues> = {
@@ -34,7 +34,7 @@ export function FormTextField<TIn extends FieldValues, TOut extends FieldValues>
                     {multiline
                         ? <TextArea ref={field.ref} placeholder={placeholder} />
                         : <Input ref={field.ref} placeholder={placeholder} className="h-10 w-full" />}
-                    {hint && !error && <p className="text-[13px] text-nx-muted">{hint}</p>}
+                    {hint && !error && <Description className="text-[13px] text-nx-muted">{hint}</Description>}
                     <FieldError className="text-[13px] text-red-700 dark:text-red-400">{error?.message}</FieldError>
                 </TextField>
             )}

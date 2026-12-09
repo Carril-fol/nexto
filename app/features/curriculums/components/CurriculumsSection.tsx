@@ -21,7 +21,7 @@ export default function CurriculumsSection() {
                 <UploadCurriculumForm onUploaded={reload} />
             </header>
 
-            {error && <p role="alert" className="text-sm text-red-500">{error}</p>}
+            {error && <p role="alert" className="text-sm text-red-700 dark:text-red-400">{error}</p>}
 
             <ul aria-busy={loading} aria-label="Mis curriculums" className="flex flex-col gap-4">
                 {loading ? (

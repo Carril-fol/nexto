@@ -20,7 +20,7 @@ export default function InterviewsPageSection() {
 
     return (
         <div className="flex flex-col gap-10">
-            {error && <p role="alert" className="text-sm text-red-500">{error}</p>}
+            {error && <p role="alert" className="text-sm text-red-700 dark:text-red-400">{error}</p>}
 
             {groups.map((group) => (
                 <section key={group.title} className="flex flex-col gap-4">

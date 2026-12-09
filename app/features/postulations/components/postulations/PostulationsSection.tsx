@@ -65,7 +65,7 @@ export default function PostulationsSection() {
 
             {isBoard ? (
                 <>
-                    {moveError && <p role="alert" className="text-sm text-red-500">{moveError}</p>}
+                    {moveError && <p role="alert" className="text-sm text-red-700 dark:text-red-400">{moveError}</p>}
                     <KanbanBoard
                         filters={boardFilters}
                         moving={moving}
@@ -77,7 +77,7 @@ export default function PostulationsSection() {
                 </>
             ) : (
                 <>
-                    {error && <p className="text-sm text-red-500">{error}</p>}
+                    {error && <p role="alert" className="text-sm text-red-700 dark:text-red-400">{error}</p>}
 
                     <PostulationTable
                         postulations={postulations}

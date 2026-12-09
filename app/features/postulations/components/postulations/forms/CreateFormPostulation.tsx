@@ -33,7 +33,7 @@ export default function CreateFormPostulation({ onCreated }: { onCreated: () => 
 
                             <Form onSubmit={onSubmit} validationBehavior="aria" className="flex min-h-0 flex-col gap-4">
                                 <Modal.Body className="flex flex-col gap-4">
-                                    {errors.root && <p role="alert" className="text-red-500 text-sm">{errors.root.message}</p>}
+                                    {errors.root && <p role="alert" className="text-red-700 dark:text-red-400 text-sm">{errors.root.message}</p>}
 
                                     <PostulationFields control={control} file={file} onFileChange={setFile} />
                                 </Modal.Body>

@@ -14,7 +14,7 @@ export default function CurriculumLink({ id }: { id: string | null }) {
             type="button"
             onClick={() => download(curriculum)}
             title={failed ? "No se pudo descargar. Volvé a intentar." : `Descargar ${curriculum.name}`}
-            className={`max-w-40 truncate underline-offset-4 hover:underline ${failed ? "text-red-600" : "text-nx-muted"}`}
+            className={`max-w-40 truncate underline-offset-4 hover:underline ${failed ? "text-red-700 dark:text-red-400" : "text-nx-muted"}`}
         >
             {curriculum.name} ↓
         </button>

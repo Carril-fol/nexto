@@ -75,7 +75,7 @@ export default function CurriculumDropzone({ file, onChange, hint }: CurriculumD
                     onChange={(e) => { pick(e.target.files?.[0]); e.target.value = ""; }}
                 />
             </label>
-            {error && <p role="alert" className="text-xs text-red-600">{error}</p>}
+            {error && <p role="alert" className="text-xs text-red-700 dark:text-red-400">{error}</p>}
         </div>
     );
 }

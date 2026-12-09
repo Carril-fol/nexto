@@ -18,7 +18,8 @@ export function OfferLink({ href }: { href: string }) {
             rel="noreferrer"
             className="text-nx-text underline underline-offset-4 decoration-nx-line hover:decoration-current"
         >
-            Ver oferta ↗
+            Ver oferta <span aria-hidden>↗</span>
+            <span className="sr-only"> (se abre en una pestaña nueva)</span>
         </Link>
     );
 }

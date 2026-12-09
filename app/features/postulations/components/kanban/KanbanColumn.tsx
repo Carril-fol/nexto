@@ -32,7 +32,7 @@ export default function KanbanColumn({ status, filters, moving, register, cardHa
                 <span className="ml-auto tabular-nums text-xs text-nx-muted">{count}</span>
             </h3>
 
-            {error && <p role="alert" className="text-sm text-red-500">{error}</p>}
+            {error && <p role="alert" className="text-sm text-red-700 dark:text-red-400">{error}</p>}
 
             <ul className="flex min-h-24 flex-col gap-3">
                 {loading ? (

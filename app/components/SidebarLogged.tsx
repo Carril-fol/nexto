@@ -41,10 +41,11 @@ export default function SidebarLogged() {
             <div className="md:hidden flex items-center h-16 px-4 bg-nx-surface shadow-lg sticky top-0 z-50 dark:border-b dark:border-nx-line">
                 <Button
                     aria-label="Abrir menú principal"
+                    aria-expanded={isOpen}
                     className="bg-transparent text-nx-text p-2 rounded-md min-w-0"
                     onPress={() => setIsOpen(true)}
                 >
-                    <svg className="block h-6 w-6" fill="none" viewBox="0 0 24 24" strokeWidth="1.5" stroke="currentColor">
+                    <svg aria-hidden className="block h-6 w-6" fill="none" viewBox="0 0 24 24" strokeWidth="1.5" stroke="currentColor">
                         <path strokeLinecap="round" strokeLinejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
                     </svg>
                 </Button>

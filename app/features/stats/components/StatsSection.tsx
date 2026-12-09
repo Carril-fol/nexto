@@ -24,7 +24,7 @@ export default function StatsSection() {
 
     return (
         <div className="flex flex-col gap-10">
-            {error && <p role="alert" className="text-sm text-red-500">{error}</p>}
+            {error && <p role="alert" className="text-sm text-red-700 dark:text-red-400">{error}</p>}
 
             <div className="grid gap-5 sm:grid-cols-3">
                 <Metric label="Postulaciones" value={stats && String(stats.total)} hint="Sin contar las eliminadas" />
@@ -49,14 +49,17 @@ export default function StatsSection() {
                         <ol aria-label="Postulaciones por semana, de la más antigua a la actual" className="flex h-48 items-end gap-3">
                             {stats.weekly.map((week) => (
                                 <li key={week.week_start} className="flex h-full flex-1 flex-col items-center justify-end gap-2">
-                                    <span className="text-xs tabular-nums text-nx-muted">{week.count}</span>
+                                    {/* Read as one sentence; the visual parts are hidden from screen readers */}
+                                    <span className="sr-only">
+                                        Semana del {shortDate(week.week_start)}: {week.count} {week.count === 1 ? "postulación" : "postulaciones"}
+                                    </span>
+                                    <span aria-hidden className="text-xs tabular-nums text-nx-muted">{week.count}</span>
                                     <span
                                         aria-hidden
                                         className="w-full max-w-10 rounded-t bg-violet-600"
                                         style={{ height: `${(week.count / max) * 100}%`, minHeight: week.count ? 4 : 1 }}
                                     />
-                                    <span className="text-xs tabular-nums text-nx-muted">
-                                        <span className="sr-only">Semana del </span>
+                                    <span aria-hidden className="text-xs tabular-nums text-nx-muted">
                                         {shortDate(week.week_start)}
                                     </span>
                                 </li>
