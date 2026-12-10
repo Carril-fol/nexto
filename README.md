@@ -1,36 +1,66 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Nexto
 
-## Getting Started
+**Nexto** es una app gratuita y de código abierto para hacer el seguimiento de tus postulaciones laborales: a qué ofertas aplicaste, en qué estado está cada una, tus entrevistas y qué CV mandaste. Sin planillas.
 
-First, run the development server:
+Este repositorio es el front, hecho con Next.js. La API está en [Carril-fol/nexto-api](https://github.com/Carril-fol/nexto-api).
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+## Funcionalidades
+
+- **Postulaciones:**
+  - vista de lista o tablero Kanban, con drag & drop y manejable con teclado;
+  - búsqueda, filtros por estado y prioridad, y orden;
+  - historial de cambios de estado de cada postulación;
+  - exportación a Excel.
+- **Entrevistas:** agendadas por postulación, con un botón para crear el evento en Google Calendar.
+- **CVs:** subida de PDFs, descarga y asociación a cada postulación.
+- **Estadísticas:** totales por estado y gráfico de postulaciones por semana.
+- **Cuenta:** registro con verificación por mail, login con email o con Google, recuperación de contraseña, cambio de email y de contraseña, y borrado de cuenta.
+- **Accesibilidad:** contrastes revisados, errores anunciados a lectores de pantalla, títulos por página y navegación con teclado.
+
+## Stack
+
+- [Next.js](https://nextjs.org) 16 (App Router) y React 19
+- [HeroUI](https://www.heroui.com) v3 y Tailwind CSS v4
+- SWR y axios para los datos, zod para la validación de formularios
+- dnd-kit para el tablero Kanban
+- pnpm
+
+## Cómo correrlo
+
+Requisitos: Node.js, pnpm y la [API de Nexto](https://github.com/Carril-fol/nexto-api) corriendo.
+
+1. Instalá las dependencias:
+   ```bash
+   pnpm install
+   ```
+2. Creá un `.env.local` con la URL de la API:
+   ```bash
+   NEXT_PUBLIC_API_URL="http://localhost:8000"
+   ```
+   Usá el mismo host que en la configuración de la API (`localhost` y `127.0.0.1` no son lo mismo): la cookie de sesión y la de OAuth de Google solo viajan a ese host.
+3. Levantá el servidor de desarrollo en `http://localhost:3000`:
+   ```bash
+   pnpm dev
+   ```
+
+| Tarea | Comando |
+|---|---|
+| Desarrollo | `pnpm dev` |
+| Build de producción | `pnpm build` y después `pnpm start` |
+| Lint | `pnpm lint` |
+
+## Estructura
+
+```
+app/(public)/           # landing, login, registro y páginas de verificación
+app/(logged)/           # dashboard, entrevistas, CVs, estadísticas y configuración
+app/features/<feature>/ # componentes, hooks, servicios, tipos y constantes de cada feature
+app/components/         # componentes compartidos
+app/lib/                # cliente de la API
+proxy.ts                # redirige a login si no hay sesión
+next.config.ts          # headers de seguridad (CSP)
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Licencia
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+[MIT](LICENSE)
