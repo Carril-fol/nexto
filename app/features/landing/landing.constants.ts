@@ -43,7 +43,7 @@ export const QUESTIONS_AND_ANSWERS = [
     },
     {
         question: "¿Puedo borrar mi cuenta?",
-        answer: "Sí. Al eliminar tu cuenta se borran también todas tus postulaciones.",
+        answer: "Sí, desde Configuración. Se borran definitivamente tu cuenta, tus postulaciones con su historial de estados, tus entrevistas, tus curriculums (incluidos los archivos PDF) y la vinculación con Google. No se puede deshacer: si querés conservar tus postulaciones, exportalas a Excel antes.",
     },
     {
         question: "¿Se conecta con LinkedIn u otros portales?",
