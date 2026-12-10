@@ -2,7 +2,7 @@ import { api, Page } from "@/app/lib/api";
 import { CreatePostulationSchema, Postulation, PostulationStatusChange } from "@/app/features/postulations/postulations.schema"
 import { POSTULATION_PREFIX, STATUS } from "@/app/features/postulations/postulations.constants";
 
-import type { GetPostulationsParams, UpdatePostulationParams } from "@/app/features/postulations/postulations.type";
+import type { ExportPostulationsParams, GetPostulationsParams, UpdatePostulationParams } from "@/app/features/postulations/postulations.type";
 export class PostulationError extends Error { }
 
 export async function createPostulation(data: CreatePostulationSchema) {
@@ -33,5 +33,14 @@ export async function deletePostulations(id: string) {
 
 export async function getCountOfPostulations(): Promise<Partial<Record<keyof typeof STATUS, number>>> {
     const response = await api.get(`${POSTULATION_PREFIX}/count`);
+    return response.data;
+}
+
+// Excel file with every postulation matching the filters; dates come in the browser's timezone
+export async function exportPostulations({ q, status, priority, sort }: ExportPostulationsParams): Promise<Blob> {
+    const response = await api.get(`${POSTULATION_PREFIX}/export`, {
+        params: { q: q || undefined, status, priority, sort, tz_offset: new Date().getTimezoneOffset() },
+        responseType: "blob",
+    });
     return response.data;
 }

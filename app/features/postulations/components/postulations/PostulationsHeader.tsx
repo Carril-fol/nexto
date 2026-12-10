@@ -3,18 +3,29 @@ import { List, RefreshCw, Search, SquareKanban } from "lucide-react";
 
 import { PRIORITY_FILTER_OPTIONS, SORT_OPTIONS, STATUS_FILTER_OPTIONS } from "@/app/features/postulations/postulations.constants";
 
+import ExportPostulationsButton from "@/app/features/postulations/components/postulations/ExportPostulationsButton";
 import CreateFormPostulation from "@/app/features/postulations/components/postulations/forms/CreateFormPostulation";
 
 import FilterSelect from "@/app/components/FilterSelect";
 import type { PostulationSort, PostulationsHeaderProps, PostulationsView, PriorityFilter, StatusFilter } from "@/app/features/postulations/postulations.type";
 
-export default function PostulationsHeader({ loading, search, status, onStatusChange, priority, onPriorityChange, sort, onSortChange, loadPostulations, view, onViewChange }: PostulationsHeaderProps) {
+// A minimum width makes filters wrap to the next line on phones instead of squeezing their text
+const FILTER_CLASS = "min-w-40 flex-1 sm:w-44 sm:flex-none";
+
+export default function PostulationsHeader({ loading, search, status, onStatusChange, priority, onPriorityChange, sort, onSortChange, loadPostulations, view, onViewChange, exportFilters }: PostulationsHeaderProps) {
     return (
-        <header className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-            <div className="flex flex-col gap-1">
-                <span className="text-xs font-medium uppercase tracking-widest text-violet-700 dark:text-violet-400">Seguimiento</span>
-                <h2 className="text-xl font-semibold">Mis postulaciones</h2>
-                <p className="text-sm text-nx-muted">Organizá y seguí el progreso de tus oportunidades.</p>
+        <header className="flex flex-col gap-4">
+            <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+                <div className="flex flex-col gap-1">
+                    <span className="text-xs font-medium uppercase tracking-widest text-violet-700 dark:text-violet-400">Seguimiento</span>
+                    <h2 className="text-xl font-semibold">Mis postulaciones</h2>
+                    <p className="text-sm text-nx-muted">Organizá y seguí el progreso de tus oportunidades.</p>
+                </div>
+
+                <div className="flex flex-wrap items-center gap-2">
+                    <ExportPostulationsButton filters={exportFilters} />
+                    <CreateFormPostulation onCreated={loadPostulations} />
+                </div>
             </div>
 
             <div className="flex flex-wrap items-center gap-2">
@@ -40,6 +51,7 @@ export default function PostulationsHeader({ loading, search, status, onStatusCh
                 {view === "list" && (
                     <FilterSelect<StatusFilter>
                         label="Filtrar por estado"
+                        className={FILTER_CLASS}
                         value={status}
                         options={STATUS_FILTER_OPTIONS as { id: StatusFilter; label: string }[]}
                         onChange={onStatusChange}
@@ -48,6 +60,7 @@ export default function PostulationsHeader({ loading, search, status, onStatusCh
 
                 <FilterSelect<PriorityFilter>
                     label="Filtrar por prioridad"
+                    className={FILTER_CLASS}
                     value={priority}
                     options={PRIORITY_FILTER_OPTIONS as { id: PriorityFilter; label: string }[]}
                     onChange={onPriorityChange}
@@ -55,13 +68,14 @@ export default function PostulationsHeader({ loading, search, status, onStatusCh
 
                 <FilterSelect<PostulationSort>
                     label="Ordenar postulaciones"
+                    className={FILTER_CLASS}
                     value={sort}
                     options={SORT_OPTIONS}
                     onChange={onSortChange}
                 />
 
                 <form
-                    className="relative min-w-0 flex-1 sm:w-48 sm:flex-none"
+                    className="relative min-w-48 flex-1"
                     onSubmit={(e) => {
                         e.preventDefault();
                         search(String(new FormData(e.currentTarget).get("term") ?? ""));
@@ -81,8 +95,6 @@ export default function PostulationsHeader({ loading, search, status, onStatusCh
                 >
                     <RefreshCw className="size-4" />
                 </Button>
-
-                <CreateFormPostulation onCreated={loadPostulations} />
             </div>
         </header>
     )

@@ -34,6 +34,8 @@ export type GetPostulationsParams = {
 
 export type BoardFilters = Omit<GetPostulationsParams, "limit" | "offset" | "status">;
 
+export type ExportPostulationsParams = Omit<GetPostulationsParams, "limit" | "offset">;
+
 // The form's statuses: every board column except "deleted"
 export type BoardColumn = Postulation["status"];
 
@@ -95,6 +97,11 @@ export type PostulationsHeaderProps = {
     loadPostulations: () => void;
     view: PostulationsView;
     onViewChange: (view: PostulationsView) => void;
+    exportFilters: ExportPostulationsParams;
+};
+
+export type ExportPostulationsButtonProps = {
+    filters: ExportPostulationsParams;
 };
 
 export type KanbanBoardProps = Pick<PostulationListProps, "onEdit" | "onDelete"> & {

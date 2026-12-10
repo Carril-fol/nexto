@@ -44,6 +44,8 @@ export default function PostulationsSection() {
     const isBoard = view === "board";
     const { moving, moveError, register, move, reloadBoard } = useBoard();
     const boardFilters = { q: term, priority: priority === ALL_STATUS ? undefined : priority, sort };
+    // The board shows every status, so its export does too
+    const exportFilters = isBoard ? boardFilters : { ...boardFilters, status: status === ALL_STATUS ? undefined : status };
     // Creating, editing or deleting refreshes whichever view is on screen
     const reload = isBoard ? reloadBoard : loadPostulations;
 
@@ -61,6 +63,7 @@ export default function PostulationsSection() {
                 loadPostulations={reload}
                 view={view}
                 onViewChange={setView}
+                exportFilters={exportFilters}
             />
 
             {isBoard ? (
