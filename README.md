@@ -37,7 +37,7 @@ Requisitos: Node.js, pnpm y la [API de Nexto](https://github.com/Carril-fol/next
    ```bash
    NEXT_PUBLIC_API_URL="http://localhost:8000"
    ```
-   Usá el mismo host que en la configuración de la API (`localhost` y `127.0.0.1` no son lo mismo): la cookie de sesión y la de OAuth de Google solo viajan a ese host.
+   El navegador no le pega directo a esa URL: Next la expone en `/backend` del mismo dominio del front, así la cookie de sesión funciona aunque la API esté en otro dominio. Se lee al hacer el build, así que si la cambiás hay que volver a desplegar.
 3. Levantá el servidor de desarrollo en `http://localhost:3000`:
    ```bash
    pnpm dev

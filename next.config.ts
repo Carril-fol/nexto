@@ -2,7 +2,8 @@ import type { NextConfig } from "next";
 
 const isDev = process.env.NODE_ENV !== "production";
 
-// Same fallback as app/lib/api.ts: the only origin the browser fetches from besides this one
+// The browser talks to the API through /backend on this same domain (see rewrites): the session
+// cookie then belongs to the front, so proxy.ts can see it and the browser doesn't drop it as third-party
 const apiUrl = process.env.NEXT_PUBLIC_API_URL ?? "http://0.0.0.0:8000";
 
 // Google login, CV downloads and Calendar links are page navigations, which CSP doesn't restrict
@@ -12,7 +13,7 @@ const contentSecurityPolicy = [
   `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ""}`,
   "style-src 'self' 'unsafe-inline'",
   // Dev adds the hot-reload websocket
-  `connect-src 'self' ${apiUrl}${isDev ? " ws:" : ""}`,
+  `connect-src 'self'${isDev ? " ws:" : ""}`,
   "img-src 'self' data:",
   "font-src 'self'",
   "object-src 'none'",
@@ -38,6 +39,9 @@ const nextConfig: NextConfig = {
         as: "*.css",
       },
     },
+  },
+  async rewrites() {
+    return [{ source: "/backend/:path*", destination: `${apiUrl}/:path*` }];
   },
   async headers() {
     return [{ source: "/:path*", headers: securityHeaders }];

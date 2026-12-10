@@ -1,7 +1,8 @@
 import axios, { isAxiosError } from "axios";
 
 export const api = axios.create({
-    baseURL: process.env.NEXT_PUBLIC_API_URL ?? "http://0.0.0.0:8000",
+    // Same-origin proxy to the API (rewrites in next.config.ts), so the session cookie is first-party
+    baseURL: "/backend",
     withCredentials: true,
     headers: { "Content-Type": "application/json" },
 });

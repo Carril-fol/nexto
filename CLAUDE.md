@@ -37,7 +37,7 @@ Flujo: page → component → hook → services → `api`. Solo los services hab
 Las pages solo arman títulos y secciones (el sidebar, el centrado, los márgenes y el ancho máximo los pone `(logged)/layout.tsx`) y componen componentes de features.
 
 ## API y datos
-- URL base: `NEXT_PUBLIC_API_URL` (fallback `http://0.0.0.0:8000`). Cada service define su prefijo (`/auth/api/v1`, `/users/api/v1`, `/applications/api/v1`, `/curriculums/api/v1`, `/interviews/api/v1`, `/stats/api/v1`).
+- URL base: `/backend`, que `next.config.ts` reescribe a `NEXT_PUBLIC_API_URL` (fallback `http://0.0.0.0:8000`). Así la cookie de sesión queda en el dominio del front, aunque la API esté en otro (Render). Cada service define su prefijo (`/auth/api/v1`, `/users/api/v1`, `/applications/api/v1`, `/curriculums/api/v1`, `/interviews/api/v1`, `/stats/api/v1`).
 - En el front las postulaciones se llaman `postulations`; en el backend son `applications`.
 - Lecturas con SWR y claves fijas compartidas: `"me"` (`useMe`), `"curriculums"`, `"postulations-count"`, `["postulations", term, status, priority, sort, page]`, `["postulation-history", id]`, `["interviews", applicationId]`, `"interviews"` (todas, separadas en próximas y anteriores), `"stats"`. `revalidateOnFocus: false` está puesto global en `providers.tsx` (`SWRConfig`). Tras una mutación, `mutate()` de esa clave.
 - Los errores del backend llegan como `detail` (string, p. ej. `LOGIN_BAD_CREDENTIALS`, o `{ code, reason }`). Se traducen a mensajes en el service; los hooks los muestran con `form.setError("root", ...)` o un estado de error.
