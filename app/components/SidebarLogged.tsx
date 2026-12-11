@@ -6,6 +6,7 @@ import { useRouter } from 'next/navigation';
 import { Button, Dropdown, Label } from '@heroui/react';
 import { BarChart3, Briefcase, CalendarClock, FileText, Settings } from 'lucide-react';
 import Logo from '@/app/components/Logo';
+import { REPOSITORY_URL } from '@/app/lib/project';
 import { useLogout } from '@/app/features/auth/hooks/useLogout';
 import { displayName, initials, useMe } from '@/app/features/users/hooks/useMe';
 
@@ -22,6 +23,13 @@ function UserMenuItems() {
             >
                 <Dropdown.Item id="configurations" textValue="Configuración">
                     <Label>Configuración</Label>
+                </Dropdown.Item>
+                {/* Same project links as the public footer, which the app doesn't show */}
+                <Dropdown.Item id="repository" textValue="Código en GitHub" href={REPOSITORY_URL} target="_blank" rel="noopener noreferrer">
+                    <Label>Código en GitHub <span aria-hidden>↗</span><span className="sr-only">(se abre en una pestaña nueva)</span></Label>
+                </Dropdown.Item>
+                <Dropdown.Item id="license" textValue="Licencia MIT" href={`${REPOSITORY_URL}/blob/main/LICENSE`} target="_blank" rel="noopener noreferrer">
+                    <Label>Licencia MIT <span aria-hidden>↗</span><span className="sr-only">(se abre en una pestaña nueva)</span></Label>
                 </Dropdown.Item>
                 <Dropdown.Item id="logout" textValue="Cerrar sesión" variant="danger">
                     <Label>Cerrar sesión</Label>

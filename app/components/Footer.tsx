@@ -2,8 +2,8 @@ import Link from "next/link";
 import { cacheLife } from "next/cache";
 
 import Logo from "@/app/components/Logo";
+import { REPOSITORY_URL } from "@/app/lib/project";
 
-const REPOSITORY_URL = "https://github.com/Carril-fol/nexto";
 
 type FooterLink = {
     label: string;
